@@ -1175,7 +1175,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     $('bk').classList.toggle('hide', p === 'home'); $('lg').classList.toggle('hide', p !== 'home');
     document.querySelectorAll('#navIn button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-nv') === navOf(p)); });
     window.scrollTo(0, 0);
-    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan })[p]();
+    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan, storeloc: renderStoreLoc })[p]();
   }
   $('bk').innerHTML = ic('back');
   $('bk').onclick = function () { if (st.force) return; go('home'); };
@@ -1183,7 +1183,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
 
   /* ───── home: only what this role can do ───── */
   var ROLE_NAME = { 'Manager': 'Store Manager', 'Helper': 'Store Helper', 'Groomer': 'Groomer', 'Head Groomer': 'Head Groomer', 'Vet': 'Veterinarian', 'Paravet': 'Paravet', 'Head Office': 'Head Office', 'Owner': 'CEO', 'HR': 'HR' };
-  var COL = { hqcheck: 'c5', supply: 'c2', reimb: 'c7', help: 'c6', cash: 'c4', attendance: 'c1', clinic: 'c2', photos: 'c3', drr: 'c4', checklist: 'c5', leave: 'c8', incplan: 'c10', approve: 'c6', inc: 'c7', review: 'c8', demand: 'c10', issue: 'c9', payout: 'c10', dash: 'c4' };
+  var COL = { hqcheck: 'c5', supply: 'c2', reimb: 'c7', help: 'c6', cash: 'c4', attendance: 'c1', clinic: 'c2', photos: 'c3', drr: 'c4', checklist: 'c5', leave: 'c8', incplan: 'c10', approve: 'c6', inc: 'c7', review: 'c8', demand: 'c10', issue: 'c9', payout: 'c10', storeloc: 'c3', dash: 'c4' };
   function renderHome() {
     var me = B.me, hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     var defs = {
@@ -1205,9 +1205,10 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
       cash: ['cash', 'bank', me.ho ? 'Store cash' : 'Cash & bank', me.ho ? 'Cash book, deposits and store expenses' : 'Register cash, bank deposit, store expenses'],
       hqcheck: ['hqcheck', 'check', 'HQ check', me.ho ? 'Store reports vs ERP register, mismatches' : 'Your reports checked against the ERP register'],
       payout: ['payout', 'pct', 'Payout', 'Month-end incentive'],
+      storeloc: ['storeloc', 'pin', 'Store locations', 'Set where each store is (500 m check-in area)'],
       dash: ['dash', 'chart', 'Dashboard', me.ho ? 'Sales, targets and staff across stores' : (role('HR') ? 'Attendance and staff directory' : 'Your store at a glance')]
     };
-    var order = ['dash', 'attendance', 'leave', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'incplan', 'issue', 'demand', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout'].filter(has);
+    var order = ['dash', 'attendance', 'leave', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'incplan', 'issue', 'demand', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout', 'storeloc'].filter(has);
     var ini = me.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
     var h = '<div class="hero"><div class="av">' + esc(ini) + '</div><div><h3>' + greet + ', ' + esc(me.name.split(' ')[0]) + '</h3><p>' + esc(me.roles.map(function (r) { return ROLE_NAME[r] || r; }).join(' · ')) + (B.store ? ' · ' + esc(B.store.name) : '') + '</p></div></div>';
     if (!me.dp && !me.hasDp) h += '<button class="card" data-go="account" style="width:100%;text-align:left;border-left:4px solid #e11d48"><b>Add your profile picture</b><div class="small">Takes 10 seconds. Tap here and take your photo.</div></button>';
@@ -1217,7 +1218,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
       h += '<div class="status"><div class="stat" data-go="attend"><span>Attendance</span><b>' + (B.attendance && B.attendance.open ? 'On duty' : B.attendance && B.attendance.in ? 'Checked out' : 'Not in') + '</b><div class="small">' + (B.attendance && B.attendance.open ? 'Since ' + esc(B.attendance.in) : B.attendance && B.attendance.in ? 'Out ' + esc(B.attendance.out) : 'Tap Attendance') + '</div></div>' +
         '<div class="stat"><span>Google reviews</span><b>' + rv + ' / ' + mn + '</b><div class="bar"><i style="width:' + pc + '%"></i></div></div></div>';
     }
-    var sections = [['Overview', ['dash']], ['My day', ['attendance', 'leave', 'checklist']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck']], ['Team', ['approve']], ['Work', ['inc', 'incplan', 'review']], ['Requests', ['demand', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout']]];
+    var sections = [['Overview', ['dash']], ['My day', ['attendance', 'leave', 'checklist']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck']], ['Team', ['approve']], ['Work', ['inc', 'incplan', 'review']], ['Requests', ['demand', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout', 'storeloc']]];
     sections.forEach(function (s) {
       var rows = s[1].filter(has);
       if (!rows.length) return;
@@ -1322,9 +1323,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
         var sx = (B.stores || []).filter(function (x) { return x.code === st.attStore; })[0]; if (!sx) return;
         var R = B.geoRadius || 500, box = function (c, t) { return '<div class="card" style="margin:0 0 10px;padding:10px 12px;border-left:4px solid ' + c + '"><span class="small">' + t + '</span></div>'; };
         if (!(sx.lat && sx.lng)) {
-          var mgr = role('Manager') && B.store && sx.code === B.store.code;
-          f.innerHTML = box('#f59e0b', esc(sx.name) + ' location is not saved yet, so the distance is not checked.' + (mgr && st.attLoc ? ' <button class="chip" id="atSetLoc">' + ic('pin') + ' Set this store\'s location from here</button>' : (mgr ? ' Stand at the store to set it.' : '')));
-          if ($('atSetLoc')) $('atSetLoc').onclick = function () { call('storeLocSet', { store: sx.code, geo: st.attLoc }, function (r) { sx.lat = r.lat; sx.lng = r.lng; toast('Store location saved'); fence(); }); };
+                    f.innerHTML = box('#f59e0b', esc(sx.name) + ' location is not set yet, so the distance is not checked. Head office will set it.');
           return;
         }
         if (!st.attLoc) return;
@@ -1420,6 +1419,30 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
   }
 
   /* ───── incentive structure ───── */
+  function renderStoreLoc() {
+    var R = B.geoRadius || 500;
+    view('<h1>Store locations</h1><p class="sub">Staff can check in only within ' + R + ' m of the saved spot. Only head office can change it. Type the latitude and longitude, or stand at the store and tap "Use my location".</p><div id="slB"></div>');
+    var draw = function () {
+      $('slB').innerHTML = (B.stores || []).map(function (s) {
+        var set = s.lat && s.lng;
+        return '<div class="card" id="sl_' + s.code + '"><div class="kv"><span><b>' + esc(s.name) + '</b></span><b style="color:' + (set ? '#16a34a' : '#d97706') + '">' + (set ? 'Saved' : 'Not set') + '</b></div>' +
+          '<div style="display:flex;gap:8px;margin:8px 0"><input class="in" inputmode="decimal" placeholder="Latitude" id="la_' + s.code + '" value="' + (set ? s.lat : '') + '"><input class="in" inputmode="decimal" placeholder="Longitude" id="lo_' + s.code + '" value="' + (set ? s.lng : '') + '"></div>' +
+          '<div style="display:flex;gap:8px"><button class="chip" data-sv="' + s.code + '">Save</button><button class="chip" data-gps="' + s.code + '">' + ic('pin') + ' Use my location</button></div></div>';
+      }).join('');
+      Array.prototype.forEach.call($('slB').querySelectorAll('[data-sv]'), function (b) {
+        b.onclick = function () { var c = b.getAttribute('data-sv'); call('storeLocSet', { store: c, lat: $('la_' + c).value.trim(), lng: $('lo_' + c).value.trim() }, function (r) { var s = (B.stores || []).filter(function (x) { return x.code === c; })[0]; s.lat = r.lat; s.lng = r.lng; toast('Location saved'); draw(); }); };
+      });
+      Array.prototype.forEach.call($('slB').querySelectorAll('[data-gps]'), function (b) {
+        b.onclick = function () {
+          var c = b.getAttribute('data-gps');
+          if (!navigator.geolocation) { toast('This phone cannot give its location.'); return; }
+          toast('Getting your location…');
+          navigator.geolocation.getCurrentPosition(function (pos) { call('storeLocSet', { store: c, geo: { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy } }, function (r) { var s = (B.stores || []).filter(function (x) { return x.code === c; })[0]; s.lat = r.lat; s.lng = r.lng; toast('Location saved'); draw(); }); }, function () { toast('Could not get the location. Turn on GPS and allow access.'); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+        };
+      });
+    };
+    draw();
+  }
   function renderIncPlan() {
     view('<h1>Incentive structure</h1><p class="sub" id="ipS">Loading…</p><div id="ipB"></div>');
     call('incPlan', {}, function (r) {
