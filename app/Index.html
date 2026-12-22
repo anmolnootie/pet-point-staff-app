@@ -250,6 +250,25 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
 "Stock demand": "स्टॉक डिमांड",
 "Store issue": "स्टोर की समस्या",
 "Daily checklist": "रोज़ की चेकलिस्ट",
+"My daily checklist": "मेरी रोज़ की चेकलिस्ट",
+"Apply for leave": "छुट्टी के लिए आवेदन",
+"Incentive structure": "इंसेंटिव का ढाँचा",
+"Type of leave": "छुट्टी का प्रकार",
+"Casual leave": "आकस्मिक छुट्टी",
+"Sick leave": "बीमारी की छुट्टी",
+"Family / emergency": "परिवार / इमरजेंसी",
+"Personal work": "निजी काम",
+"Other": "अन्य",
+"From": "से",
+"To": "तक",
+"Reason (required)": "कारण (ज़रूरी)",
+"Send to HR": "एचआर को भेजें",
+"My leave requests": "मेरी छुट्टी के आवेदन",
+"Half day (one day only)": "आधा दिन (सिर्फ़ एक दिन के लिए)",
+"Save checklist": "चेकलिस्ट सेव करें",
+"How it works": "यह कैसे काम करता है",
+"My month so far": "इस महीने अब तक मेरा काम",
+"Set this store's location from here": "इस जगह को स्टोर की लोकेशन बनाएँ",
 "Daily report": "रोज़ की रिपोर्ट",
 "My account": "मेरा अकाउंट",
 "My profile picture": "मेरी प्रोफ़ाइल फ़ोटो",
@@ -1060,7 +1079,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
   function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString('en-IN'); }
   function has(f) { return B.features.indexOf(f) >= 0; }
   function role(r) { return B.me.roles.indexOf(r) >= 0; }
-  var STOREPAGES = { photos: 1, check: 1, drr: 1, cash: 1, review: 1, demand: 1, supply: 1, issue: 1, clinic: 1 };
+  var STOREPAGES = { photos: 1, drr: 1, cash: 1, review: 1, demand: 1, supply: 1, issue: 1, clinic: 1 };
   function sname(c) { var s = ((B && B.stores) || []).filter(function (x) { return x.code === c; })[0]; return s ? s.name : c; }
   function curStore() { if (!st.store) st.store = (B.store && B.store.code) || ((B.stores || [])[0] || {}).code || ''; return st.store; }
   function storeBar() {
@@ -1124,7 +1143,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
   }
 
   /* ───── navigation ───── */
-  var TITLES = { hqcheck: 'HQ check', home: 'Pet Point', attend: 'Attendance', photos: 'Daily store photos', inc: 'My incentive', approve: 'Approvals', review: 'Google reviews', demand: 'Stock demand', supply: 'Store supplies', reimb: 'Reimbursement', help: 'Help desk', cash: 'Cash & bank', issue: 'Store issue', check: 'Daily checklist', drr: 'Daily report', payout: 'Payout', account: 'My account', clinic: 'Clinic desk', dash: 'Dashboard' };
+  var TITLES = { hqcheck: 'HQ check', home: 'Pet Point', attend: 'Attendance', photos: 'Daily store photos', inc: 'My incentive', approve: 'Approvals', review: 'Google reviews', demand: 'Stock demand', supply: 'Store supplies', reimb: 'Reimbursement', help: 'Help desk', cash: 'Cash & bank', issue: 'Store issue', check: 'Daily checklist', drr: 'Daily report', payout: 'Payout', account: 'My account', clinic: 'Clinic desk', dash: 'Dashboard', leave: 'Apply for leave', incplan: 'Incentive structure' };
   /* five-slot footer: Home · tab · CENTRE · tab · Account. Attendance sits in the centre for everyone who has it. */
   var NAVSPEC = function () {
     var c = [];
@@ -1156,7 +1175,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     $('bk').classList.toggle('hide', p === 'home'); $('lg').classList.toggle('hide', p !== 'home');
     document.querySelectorAll('#navIn button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-nv') === navOf(p)); });
     window.scrollTo(0, 0);
-    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash })[p]();
+    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan })[p]();
   }
   $('bk').innerHTML = ic('back');
   $('bk').onclick = function () { if (st.force) return; go('home'); };
@@ -1164,7 +1183,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
 
   /* ───── home: only what this role can do ───── */
   var ROLE_NAME = { 'Manager': 'Store Manager', 'Helper': 'Store Helper', 'Groomer': 'Groomer', 'Head Groomer': 'Head Groomer', 'Vet': 'Veterinarian', 'Paravet': 'Paravet', 'Head Office': 'Head Office', 'Owner': 'CEO', 'HR': 'HR' };
-  var COL = { hqcheck: 'c5', supply: 'c2', reimb: 'c7', help: 'c6', cash: 'c4', attendance: 'c1', clinic: 'c2', photos: 'c3', drr: 'c4', checklist: 'c5', approve: 'c6', inc: 'c7', review: 'c8', demand: 'c10', issue: 'c9', payout: 'c10', dash: 'c4' };
+  var COL = { hqcheck: 'c5', supply: 'c2', reimb: 'c7', help: 'c6', cash: 'c4', attendance: 'c1', clinic: 'c2', photos: 'c3', drr: 'c4', checklist: 'c5', leave: 'c8', incplan: 'c10', approve: 'c6', inc: 'c7', review: 'c8', demand: 'c10', issue: 'c9', payout: 'c10', dash: 'c4' };
   function renderHome() {
     var me = B.me, hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     var defs = {
@@ -1172,7 +1191,9 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
       clinic: ['clinic', 'pulse', 'Clinic desk', 'Visits, follow-ups, vaccine reminders'],
       photos: ['photos', 'camera', 'Store photos', B.photosToday && B.photosToday.sent ? 'Sent ' + B.photosToday.at : 'Not sent today'],
       drr: ['drr', 'chart', B.drrMode === 'full' ? 'Daily report' : 'Grooming report', B.drrMode === 'full' ? 'Sales, bills, cash, banking' : 'Grooming cases and amount'],
-      checklist: ['check', 'check', 'Checklist', 'Opening and closing tasks'],
+      checklist: ['check', 'check', 'Checklist', (B.tasks || []).length ? 'Done ' + (B.checkToday && B.checkToday.done ? B.checkToday.done.filter(function (t) { return B.tasks.indexOf(t) >= 0; }).length : 0) + ' of ' + B.tasks.length + ' today' : 'Daily tasks'],
+      leave: ['leave', 'cal', 'Apply for leave', 'Dates and reason, HR approves'],
+      incplan: ['incplan', 'pct', 'Incentive structure', 'What you earn and how it is worked out'],
       approve: ['approve', 'users', 'Approvals', me.ho ? 'Staff entries and HO check' : 'Review your staff entries'],
       inc: ['inc', 'award', 'My incentive', 'Log work and track approvals'],
       review: ['review', 'star', 'Google reviews', B.reviews != null ? B.reviews + ' this month' : ''],
@@ -1186,7 +1207,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
       payout: ['payout', 'pct', 'Payout', 'Month-end incentive'],
       dash: ['dash', 'chart', 'Dashboard', me.ho ? 'Sales, targets and staff across stores' : (role('HR') ? 'Attendance and staff directory' : 'Your store at a glance')]
     };
-    var order = ['dash', 'attendance', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'issue', 'demand', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout'].filter(has);
+    var order = ['dash', 'attendance', 'leave', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'incplan', 'issue', 'demand', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout'].filter(has);
     var ini = me.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
     var h = '<div class="hero"><div class="av">' + esc(ini) + '</div><div><h3>' + greet + ', ' + esc(me.name.split(' ')[0]) + '</h3><p>' + esc(me.roles.map(function (r) { return ROLE_NAME[r] || r; }).join(' · ')) + (B.store ? ' · ' + esc(B.store.name) : '') + '</p></div></div>';
     if (!me.dp && !me.hasDp) h += '<button class="card" data-go="account" style="width:100%;text-align:left;border-left:4px solid #e11d48"><b>Add your profile picture</b><div class="small">Takes 10 seconds. Tap here and take your photo.</div></button>';
@@ -1196,7 +1217,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
       h += '<div class="status"><div class="stat" data-go="attend"><span>Attendance</span><b>' + (B.attendance && B.attendance.open ? 'On duty' : B.attendance && B.attendance.in ? 'Checked out' : 'Not in') + '</b><div class="small">' + (B.attendance && B.attendance.open ? 'Since ' + esc(B.attendance.in) : B.attendance && B.attendance.in ? 'Out ' + esc(B.attendance.out) : 'Tap Attendance') + '</div></div>' +
         '<div class="stat"><span>Google reviews</span><b>' + rv + ' / ' + mn + '</b><div class="bar"><i style="width:' + pc + '%"></i></div></div></div>';
     }
-    var sections = [['Overview', ['dash']], ['My day', ['attendance']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck', 'checklist']], ['Team', ['approve']], ['Work', ['inc', 'review']], ['Requests', ['demand', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout']]];
+    var sections = [['Overview', ['dash']], ['My day', ['attendance', 'leave', 'checklist']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck']], ['Team', ['approve']], ['Work', ['inc', 'incplan', 'review']], ['Requests', ['demand', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout']]];
     sections.forEach(function (s) {
       var rows = s[1].filter(has);
       if (!rows.length) return;
@@ -1284,7 +1305,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
       if (a.open) h += '<div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" id="atOut" data-m="out" style="margin:0">Check out</button><button class="btn sm sec" id="atMove" data-m="in" style="margin:0">Move to another store</button></div>';
       if ((a.sessions || []).length) h += '<div style="margin-top:8px">' + a.sessions.map(function (x) { return '<div class="kv"><span>' + esc(x.storeName) + '</span><span>' + esc(x.in) + ' – ' + (x.open ? 'on duty' : esc(x.out)) + '</span></div>'; }).join('') + '</div>';
       h += '<div id="atBox" class="' + (st.attOpen ? '' : 'hide') + '"><div style="margin-top:12px">' + (type === 'in' ? '<label>' + (a.open ? 'Which store are you moving to?' : 'Which store are you at?') + '</label><div class="chips" id="atSt">' + (B.stores || []).filter(function (x) { return !(a.open && open && x.code === open.store); }).map(function (x) { return '<button class="chip' + (st.attStore === x.code ? ' on' : '') + '" data-st="' + esc(x.code) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : '<p class="hint">Checking out of ' + esc(open ? open.storeName : '') + '.</p>') + '</div>' +
-        '<div class="card" id="atLoc" style="margin:10px 0;padding:10px 12px"><span class="small">' + ic('pin') + ' Getting your live location…</span></div>' +
+        '<div class="card" id="atLoc" style="margin:10px 0;padding:10px 12px"><span class="small">' + ic('pin') + ' Getting your live location…</span></div><div id="atFence"></div>' +
         '<label>Selfie</label>' + camBox('att', 'Take selfie', 'ph_att', true) + '<button class="btn" id="atGo">Confirm ' + (a.open && type === 'in' ? 'move' : 'check ' + type) + '</button></div></div>';
     }
     h += '<div id="calBox"></div>' + (own ? '<h2>My requests to HR</h2><div id="reqBox"></div>' : '');
@@ -1292,11 +1313,29 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     if (own) {
       var openBox = function (m) { st.attMode = m; st.attOpen = 1; st.attLoc = null; st.ph_att = null; renderAttend(); };
       ['atOpen', 'atOut', 'atMove'].forEach(function (i) { if ($(i)) $(i).onclick = function () { clearLd(); openBox(this.getAttribute('data-m')); }; });
-      if ($('atSt')) $('atSt').onclick = function (e) { var b = e.target.closest('[data-st]'); if (!b) return; st.attStore = b.getAttribute('data-st'); $('atSt').querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); }); };
+      if ($('atSt')) $('atSt').onclick = function (e) { var b = e.target.closest('[data-st]'); if (!b) return; st.attStore = b.getAttribute('data-st'); $('atSt').querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); }); if (typeof fence === 'function') fence(); };
       var locShow = function (g, msg) { var l = $('atLoc'); if (!l) return; l.innerHTML = g ? '<span class="small" style="color:#15803d">' + ic('pin') + ' Live location captured (accurate to about ' + g.acc + ' m)</span>' : '<span class="small" style="color:#b91c1c">' + ic('pin') + ' ' + esc(msg) + ' <button class="chip" id="atRetry">Try again</button></span>'; if ($('atRetry')) $('atRetry').onclick = askLoc; };
-      var askLoc = function () { var l = $('atLoc'); if (l) l.innerHTML = '<span class="small">' + ic('pin') + ' Getting your live location…</span>'; getGeo(function (g) { st.attLoc = g; locShow(g); }, function (m) { st.attLoc = null; locShow(null, m); }, true); };
+      var distM = function (a1, o1, a2, o2) { var R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r, x = Math.sin(dA / 2) * Math.sin(dA / 2) + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) * Math.sin(dO / 2); return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); };
+      var fence = function () {
+        var f = $('atFence'); if (!f) return; f.innerHTML = ''; st.attBlock = false;
+        if (type !== 'in') return;
+        var sx = (B.stores || []).filter(function (x) { return x.code === st.attStore; })[0]; if (!sx) return;
+        var R = B.geoRadius || 500, box = function (c, t) { return '<div class="card" style="margin:0 0 10px;padding:10px 12px;border-left:4px solid ' + c + '"><span class="small">' + t + '</span></div>'; };
+        if (!(sx.lat && sx.lng)) {
+          var mgr = role('Manager') && B.store && sx.code === B.store.code;
+          f.innerHTML = box('#f59e0b', esc(sx.name) + ' location is not saved yet, so the distance is not checked.' + (mgr && st.attLoc ? ' <button class="chip" id="atSetLoc">' + ic('pin') + ' Set this store\'s location from here</button>' : (mgr ? ' Stand at the store to set it.' : '')));
+          if ($('atSetLoc')) $('atSetLoc').onclick = function () { call('storeLocSet', { store: sx.code, geo: st.attLoc }, function (r) { sx.lat = r.lat; sx.lng = r.lng; toast('Store location saved'); fence(); }); };
+          return;
+        }
+        if (!st.attLoc) return;
+        var d = Math.round(distM(st.attLoc.lat, st.attLoc.lng, sx.lat, sx.lng));
+        if (d <= R) f.innerHTML = box('#15803d', 'You are ' + d + ' m from ' + esc(sx.name) + '. Inside the ' + R + ' m check-in area.');
+        else { st.attBlock = true; f.innerHTML = box('#b91c1c', '<b style="color:#b91c1c">You are about ' + d + ' m away from ' + esc(sx.name) + '.</b> Check-in works only within ' + R + ' m of the store. Go to the store, or choose the store you are really at.'); }
+      };
+      var askLoc = function () { var l = $('atLoc'); if (l) l.innerHTML = '<span class="small">' + ic('pin') + ' Getting your live location…</span>'; getGeo(function (g) { st.attLoc = g; locShow(g); fence(); }, function (m) { st.attLoc = null; locShow(null, m); }, true); };
       if (st.attOpen) askLoc();
       if ($('atGo')) $('atGo').onclick = function () {
+        if (type === 'in' && st.attBlock) { toast('You are too far from the store to check in.'); clearLd(); return; }
         if (!st.ph_att) { toast('Take your selfie with the camera first.'); clearLd(); return; }
         busy(true, 'Taking your live location…');
         getGeo(function (g) {
@@ -1311,8 +1350,8 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
   function loadReqs() {
     call('attReqMine', {}, function (r) {
       if (!$('reqBox')) return;
-      $('reqBox').innerHTML = !r.requests.length ? '<div class="card hint">No requests yet. Tap a date on the calendar to ask HR for leave or a correction.</div>' : '<div class="list">' + r.requests.map(function (x) {
-        return '<div class="li" style="cursor:default"><div class="tx"><b>' + esc(x.type) + ' · ' + esc(dlabel(x.date)) + '</b><span style="white-space:normal">' + esc(x.note) + '</span>' + hq(x.remark) + delChip('attreq', x) + '</div>' + stTag(x.status) + '</div>'; }).join('') + '</div>';
+      $('reqBox').innerHTML = !r.requests.length ? '<div class="card hint">No requests yet. Use Apply for leave, or tap a date on the calendar for a correction.</div>' : '<div class="list">' + r.requests.map(function (x) {
+        return '<div class="li" style="cursor:default"><div class="tx"><b>' + esc(x.type) + ' · ' + esc(dlabel(x.date)) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) : '') + '</b><span style="white-space:normal">' + esc(x.note) + '</span>' + hq(x.remark) + delChip('attreq', x) + '</div>' + stTag(x.status) + '</div>'; }).join('') + '</div>';
     }, true);
   }
   function loadCal(emp) {
@@ -1357,6 +1396,48 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     }
   }
 
+  /* ───── apply for leave ───── */
+  function renderLeave() {
+    var today = ymd(new Date()), kinds = ['Casual leave', 'Sick leave', 'Family / emergency', 'Personal work', 'Other'];
+    st.lvKind = st.lvKind || 'Casual leave';
+    view('<h1>Apply for leave</h1><p class="sub">Pick the dates and write the reason. HR approves it and you will see the answer below. Approved days show as Leave in your attendance calendar.</p><div class="card"><label>Type of leave</label><div class="chips" id="lvK">' +
+      kinds.map(function (k) { return '<button class="chip' + (st.lvKind === k ? ' on' : '') + '" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' +
+      '<div class="g2"><div><label>From</label><input type="date" id="lvF" min="' + addDays(today, -7) + '" value="' + today + '"></div><div><label>To</label><input type="date" id="lvT" min="' + addDays(today, -7) + '" value="' + today + '"></div></div>' +
+      '<label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500;margin:12px 0 0"><input type="checkbox" id="lvH" style="width:20px;height:20px;min-height:0;flex:none">Half day (one day only)</label><div class="small" id="lvN" style="margin-top:6px"></div>' +
+      '<label>Reason (required)</label><input id="lvR" maxlength="200" placeholder="Why do you need leave?"><button class="btn" id="lvGo">Send to HR</button></div><h2>My leave requests</h2><div id="reqBox"></div>');
+    var days = function () { var a = $('lvF').value, b = $('lvT').value; if (!a || !b) return 0; return Math.round((new Date(b) - new Date(a)) / 864e5) + 1; };
+    var note = function () { var n = days(); $('lvN').textContent = n < 1 ? 'The last day cannot be before the first day.' : n + (n === 1 ? ' day' : ' days') + (n > 15 ? ' (maximum 15 days at a time)' : ''); };
+    $('lvK').onclick = function (e) { var b = e.target.closest('[data-k]'); if (!b) return; st.lvKind = b.getAttribute('data-k'); $('lvK').querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); }); };
+    $('lvF').onchange = function () { if ($('lvT').value < this.value) $('lvT').value = this.value; note(); };
+    $('lvT').onchange = note; note();
+    $('lvGo').onclick = function () {
+      if (days() < 1) { toast('Check the dates.'); return; }
+      if ($('lvH').checked && days() > 1) { toast('A half day can be for one day only.'); return; }
+      if ($('lvR').value.trim().length < 3) { toast('Write the reason for your leave.'); return; }
+      call('leave', { from: $('lvF').value, to: $('lvT').value, kind: st.lvKind, reason: $('lvR').value, half: $('lvH').checked }, function (r) { toast('Sent to HR · ' + r.days + (r.days === 1 ? ' day' : ' days')); renderLeave(); });
+    };
+    loadReqs();
+  }
+
+  /* ───── incentive structure ───── */
+  function renderIncPlan() {
+    view('<h1>Incentive structure</h1><p class="sub" id="ipS">Loading…</p><div id="ipB"></div>');
+    call('incPlan', {}, function (r) {
+      if (!$('ipB')) return;
+      $('ipS').textContent = 'What you can earn and how it is worked out · ' + MONF[+r.month.slice(5, 7) - 1] + ' ' + r.month.slice(0, 4);
+      var h = '';
+      r.sections.forEach(function (x) {
+        h += '<div class="card"><h2 style="margin:0 0 8px">' + esc(x.role) + '</h2><div class="card" style="box-shadow:none;background:#fff7ed;margin:0 0 10px"><b>Condition</b><div class="small" style="white-space:normal">' + esc(x.gate) + '</div></div>' +
+          x.rows.map(function (q) { return '<div class="kv"><span>' + esc(q[0]) + '</span><b>' + esc(q[1]) + '</b></div>'; }).join('') +
+          (x.targets && x.targets.length ? '<h2 style="margin:14px 0 6px">Your store targets</h2>' + x.targets.map(function (q) { return '<div class="kv"><span>' + esc(q[0]) + '</span><b>' + esc(q[1]) + '</b></div>'; }).join('') : '') +
+          x.notes.map(function (n) { return '<p class="hint" style="margin:10px 0 0">' + esc(n) + '</p>'; }).join('') + '</div>';
+      });
+      h += '<div class="card"><h2 style="margin:0 0 8px">How it works</h2><ol style="margin:0 0 0 18px;padding:0">' + r.flow.map(function (f) { return '<li style="margin-bottom:6px">' + esc(f) + '</li>'; }).join('') + '</ol>' + r.rules.map(function (f) { return '<p class="hint" style="margin:6px 0 0">' + esc(f) + '</p>'; }).join('') + '</div>';
+      if (r.mine && r.mine.length) h += '<div class="card"><h2 style="margin:0 0 8px">My month so far</h2>' + r.mine.map(function (m) { return '<div class="kv"><span>' + esc(m.label) + '</span><b>' + (m.amount ? '₹' + fmt(m.amount) : m.approved + ' approved' + (m.pending ? ' · ' + m.pending + ' waiting' : '')) + '</b></div>'; }).join('') + '<p class="hint" style="margin:8px 0 0">These are your logged counts. The final amount is worked out at month end after the conditions above are checked.</p></div>';
+      $('ipB').innerHTML = h;
+    });
+  }
+
   /* ───── manager: daily photos (with additional pictures) ───── */
   function renderPhotos() {
     st.extras = st.extras || [];
@@ -1380,7 +1461,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     if (!B.items.length) { view('<h1>My incentive</h1><div class="card">No incentive items for your role.</div>'); return; }
     var max = ymd(new Date()), min = addDays(max, -(B.config.backdate || 3));
     if (!st.incDate || st.incDate < min || st.incDate > max) st.incDate = max;
-    var h = '<h1>My incentive</h1><p class="sub">Enter your work for the day. Your store manager approves it.</p><div class="card"><label>Work date</label>' +
+    var h = '<h1>My incentive</h1><p class="sub">Enter your work for the day. Your store manager approves it.</p><button class="card" data-go="incplan" style="width:100%;text-align:left;border-left:4px solid #f59e0b"><b>See how my incentive is calculated</b><div class="small">Rates, targets and conditions for your role</div></button><div class="card"><label>Work date</label>' +
       '<div class="datebar"><button data-dd="-1"' + (st.incDate <= min ? ' disabled' : '') + '>' + ic('left') + '</button><div class="dbx"><b>' + esc(dlabel(st.incDate)) + '</b><small>' + dt(st.incDate) + ' ' + st.incDate.slice(0, 4) + '</small><input type="date" id="incDate" min="' + min + '" max="' + max + '" value="' + st.incDate + '"></div><button data-dd="1"' + (st.incDate >= max ? ' disabled' : '') + '>' + ic('chev') + '</button></div>';
     var custOf = function (id) { var q = function (k) { var e = $('view').querySelector('[' + k + '="' + id + '"]'); return e ? e.value.trim() : ''; }; var c = { name: q('data-cn'), phone: q('data-cp'), pet: q('data-cpet') }; return (c.name || c.phone || c.pet) ? c : null; };
     B.items.forEach(function (it) {
@@ -1861,12 +1942,16 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     };
   }
 
-  /* ───── checklist (manager only) ───── */
+  /* ───── daily checklist (every role has its own tasks; manager and HR see who has done it) ───── */
   function renderCheck() {
-    st.done = st.done || [];
-    view('<h1>Daily checklist</h1><p class="sub">Store manager only</p><div class="card">' + (B.tasks.length ? B.tasks.map(function (t, i) { return '<label style="display:flex;gap:12px;align-items:center;color:var(--ink);font-size:15px;font-weight:500;margin:0;padding:10px 0;border-top:1px solid var(--line)"><input type="checkbox" style="width:22px;height:22px;min-height:0;flex:none" data-t="' + i + '"' + (st.done.indexOf(t) >= 0 ? ' checked' : '') + '>' + esc(t) + '</label>'; }).join('') : 'No tasks set up.') + '</div><button class="btn" id="ckGo">Submit checklist</button>');
-    $('view').onchange = function (e) { var i = e.target.getAttribute('data-t'); if (i == null) return; var t = B.tasks[+i], k = st.done.indexOf(t); if (e.target.checked && k < 0) st.done.push(t); if (!e.target.checked && k >= 0) st.done.splice(k, 1); };
-    $('ckGo').onclick = function () { call('checklist', { done: st.done }, function (r) { st.done = []; toast(r.done + ' of ' + r.total + ' completed'); go('home'); }); };
+    var tasks = B.tasks || [];
+    st.done = ((B.checkToday && B.checkToday.done) || []).filter(function (t) { return tasks.indexOf(t) >= 0; });
+    var bar = function () { var n = st.done.length, t = tasks.length || 1; if ($('ckCt')) $('ckCt').textContent = n + ' of ' + tasks.length + ' done'; if ($('ckBar')) $('ckBar').style.width = Math.round(n * 100 / t) + '%'; };
+    view('<h1>My daily checklist</h1><p class="sub">Tick each task when you finish it. Your store manager and HR can see your checklist. It starts fresh every day.</p>' +
+      '<div class="card"><div class="row"><b id="ckCt"></b><span class="small">today</span></div><div class="bar tall"><i id="ckBar"></i></div>' + (tasks.length ? tasks.map(function (t, i) { return '<label style="display:flex;gap:12px;align-items:center;color:var(--ink);font-size:15px;font-weight:500;margin:0;padding:10px 0;border-top:1px solid var(--line)"><input type="checkbox" style="width:22px;height:22px;min-height:0;flex:none" data-t="' + i + '"' + (st.done.indexOf(t) >= 0 ? ' checked' : '') + '>' + esc(t) + '</label>'; }).join('') : '<p class="hint">No checklist is set up for your role yet.</p>') + '</div>' + (tasks.length ? '<button class="btn" id="ckGo">Save checklist</button>' : ''));
+    bar();
+    $('view').onchange = function (e) { var i = e.target.getAttribute('data-t'); if (i == null) return; var t = tasks[+i], k = st.done.indexOf(t); if (e.target.checked && k < 0) st.done.push(t); if (!e.target.checked && k >= 0) st.done.splice(k, 1); bar(); };
+    if ($('ckGo')) $('ckGo').onclick = function () { call('checklist', { done: st.done }, function (r) { B.checkToday = { done: r.items || st.done.slice(), total: r.total }; toast(r.done + ' of ' + r.total + ' completed'); go('home'); }); };
   }
 
   /* ───── daily report (manager: full, groomer: grooming only) ───── */
@@ -2018,13 +2103,15 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
           (b.filledToday ? '' : '<div class="card warnc" data-go="drr"><b>Today’s report is not in yet</b><div class="small">Tap to fill it</div></div>') +
           (b.groom ? '<div class="card">' + prog('Grooming', b.groomMtd, b.groom) + (b.clinic ? prog('Clinic', b.clinicMtd, b.clinic) : '') + '</div>' : '') +
           '<div class="g2"><div class="stat"><span>Today’s sale</span><b>' + rupee(b.todaySale) + '</b></div><div class="stat"><span>Bills (month)</span><b>' + fmt(b.bills) + '</b></div><div class="stat"><span>Banked</span><b>' + rupee(b.banking) + '</b></div><div class="stat"><span>Google reviews</span><b>' + b.reviews + ' / ' + (B.config.minReviews || 5) + '</b></div>' +
-          '<div class="stat" data-go="issue"><span>Open issues</span><b class="' + (b.issues.urgent ? 'bad' : '') + '">' + b.issues.open + '</b></div><div class="stat" data-go="demand"><span>Open demands</span><b>' + b.demands.open + '</b></div></div>' +
+          '<div class="stat" data-go="issue"><span>Open issues</span><b class="' + (b.issues.urgent ? 'bad' : '') + '">' + b.issues.open + '</b></div><div class="stat" data-go="demand"><span>Open demands</span><b>' + b.demands.open + '</b></div><div class="stat"><span>Checklists done today</span><b class="' + (b.checks && b.checks.done < b.checks.total ? 'bad' : 'ok') + '">' + (b.checks ? b.checks.done + ' / ' + b.checks.total : '–') + '</b></div></div>' +
+          ((r.leaves || []).length ? '<h2>Leave in your team</h2><div class="list">' + r.leaves.map(function (x) { return '<div class="li" style="cursor:default"><div class="ic c8">' + ic('cal') + '</div><div class="tx"><b>' + esc(x.name) + ' · ' + esc(x.type) + '</b><span style="white-space:normal">' + esc(dlabel(x.date)) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) : '') + ' · ' + esc(x.note) + '</span></div>' + stTag(x.status) + '</div>'; }).join('') + '</div>' : '') +
           (b.pending ? '<div class="card warnc" data-go="approve"><b>' + b.pending + ' staff entries to approve</b><div class="small">Tap to review</div></div>' : '') +
           '<h2>Last 7 days</h2><div class="card">' + spark(b.last7) + '</div><h2>Your team today</h2>' + teamList(r.team, true);
       } else {
         var s = r.totals;
-        h += reqCard(r.requests || []) + '<div class="g2"><div class="stat"><span>Staff</span><b>' + s.staff + '</b></div><div class="stat"><span>In today</span><b class="ok">' + s.present + '</b></div><div class="stat"><span>On leave</span><b>' + s.leave + '</b></div><div class="stat"><span>Not marked</span><b class="' + (s.unmarked ? 'bad' : '') + '">' + s.unmarked + '</b></div></div>' +
-          '<h2>By store</h2><div class="card">' + r.stores.map(function (b) { var p = pctOf(b.staff.present, b.staff.total); return '<div class="pg"><div class="row"><span>' + esc(b.name) + '</span><b>' + b.staff.present + ' / ' + b.staff.total + '</b></div><div class="bar tall"><i style="width:' + p + '%"></i></div></div>'; }).join('') + '</div>' +
+        h += reqCard(r.requests || []) + '<div class="g2"><div class="stat"><span>Staff</span><b>' + s.staff + '</b></div><div class="stat"><span>In today</span><b class="ok">' + s.present + '</b></div><div class="stat"><span>On leave</span><b>' + s.leave + '</b></div><div class="stat"><span>Not marked</span><b class="' + (s.unmarked ? 'bad' : '') + '">' + s.unmarked + '</b></div>' +
+          (function () { var d = 0, t = 0; r.stores.forEach(function (b) { if (b.checks) { d += b.checks.done; t += b.checks.total; } }); return '<div class="stat"><span>Checklists done today</span><b>' + d + ' / ' + t + '</b></div>'; })() + '</div>' +
+          '<h2>By store</h2><div class="card">' + r.stores.map(function (b) { var p = pctOf(b.staff.present, b.staff.total); return '<div class="pg"><div class="row"><span>' + esc(b.name) + '</span><b>' + b.staff.present + ' / ' + b.staff.total + '</b></div><div class="bar tall"><i style="width:' + p + '%"></i></div>' + (b.checks && b.checks.total ? '<div class="small" style="margin-top:2px">Checklists done ' + b.checks.done + ' / ' + b.checks.total + '</div>' : '') + '</div>'; }).join('') + '</div>' +
           '<h2>People</h2><div class="chips" id="hrF" style="margin-bottom:10px"><button class="chip on" data-f="">All</button>' + r.stores.map(function (b) { return '<button class="chip" data-f="' + esc(b.code) + '">' + esc(b.name) + '</button>'; }).join('') + '</div><div id="hrL"></div>';
       }
       $('dBody').innerHTML = h;
@@ -2039,11 +2126,11 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
   function reqCard(list) {
     if (!list.length) return '<div class="card"><div class="row"><b>Leave and attendance requests</b><span class="tag t-ok">All clear</span></div></div>';
     return '<h2 style="margin-top:6px">Waiting for your decision · ' + list.length + '</h2><div class="list">' + list.map(function (x) {
-      return '<div class="li" data-rq="' + esc(x.id) + '"><div class="ic c8">' + ic('cal') + '</div><div class="tx"><b>' + esc(x.name) + ' · ' + esc(x.type) + '</b><span>' + esc(dlabel(x.date)) + ' · ' + esc(x.store || '') + ' · ' + esc(x.note) + '</span></div><span class="go">' + ic('chev') + '</span></div>'; }).join('') + '</div>';
+      return '<div class="li" data-rq="' + esc(x.id) + '"><div class="ic c8">' + ic('cal') + '</div><div class="tx"><b>' + esc(x.name) + ' · ' + esc(x.type) + '</b><span>' + esc(dlabel(x.date)) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) : '') + ' · ' + esc(x.store || '') + ' · ' + esc(x.note) + '</span></div><span class="go">' + ic('chev') + '</span></div>'; }).join('') + '</div>';
   }
   function reqSheet(id) {
     var x = (st.dash.requests || []).filter(function (q) { return q.id === id; })[0]; if (!x) return;
-    sheetOpen('<h3 style="margin:4px 0 2px">' + esc(x.name) + ' – ' + esc(x.type) + '</h3><p class="small" style="margin:0 0 10px">' + esc(dlabel(x.date)) + ' · ' + dt(x.date) + ' · ' + esc(x.store || '') + '</p><div class="card" style="box-shadow:none;background:var(--fill)">' + esc(x.note) + '</div>' +
+    sheetOpen('<h3 style="margin:4px 0 2px">' + esc(x.name) + ' – ' + esc(x.type) + '</h3><p class="small" style="margin:0 0 10px">' + esc(dlabel(x.date)) + ' · ' + dt(x.date) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) + ' · ' + dt(x.to) : '') + ' · ' + esc(x.store || '') + '</p><div class="card" style="box-shadow:none;background:var(--fill)">' + esc(x.note) + '</div>' +
       '<label>Remark (needed to reject)</label><input id="rqR" placeholder="Optional for approve"><div class="g2" style="margin-top:12px"><button class="btn sec" id="rqNo" style="margin:0">Reject</button><button class="btn" id="rqYes" style="margin:0">Approve</button></div><button class="btn ghost" id="rqX" style="margin-top:10px;border:0">Close</button>');
     $('rqX').onclick = sheetClose;
     var dec = function (status) { call('attDecide', { id: id, status: status, remark: $('rqR').value }, function () { sheetClose(); toast(status); renderDash(); }); };
@@ -2054,7 +2141,7 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     var TCLS = { 'Present': 'ok', 'Half Day': 'warn', 'Leave': 'bad', 'Week Off': 'mut', 'Holiday': 'mut', '': 'warn' };
     return '<div class="list">' + list.map(function (x) {
       var ini = x.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
-      return '<div class="li" data-person="' + esc(x.id) + '"><div class="ic c' + (1 + (x.id.length + x.name.length) % 9) + '" style="font-weight:800">' + esc(ini) + '</div><div class="tx"><b>' + esc(x.name) + '</b><span>' + esc(x.roles.join(', ')) + (x.store && x.store !== 'ALL' && !mini ? ' · ' + esc(x.store) : '') + '</span></div><span class="tag t-' + TCLS[x.today || ''] + '">' + esc(x.today || 'Not marked') + '</span></div>';
+      return '<div class="li" data-person="' + esc(x.id) + '"><div class="ic c' + (1 + (x.id.length + x.name.length) % 9) + '" style="font-weight:800">' + esc(ini) + '</div><div class="tx"><b>' + esc(x.name) + '</b><span>' + esc(x.roles.join(', ')) + (x.store && x.store !== 'ALL' && !mini ? ' · ' + esc(x.store) : '') + '</span></div><span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="tag t-' + TCLS[x.today || ''] + '">' + esc(x.today || 'Not marked') + '</span>' + (x.check ? '<span class="tag t-' + (x.check.done >= x.check.total ? 'ok' : x.check.done ? 'warn' : 'mut') + '">Checklist ' + x.check.done + '/' + x.check.total + '</span>' : '') + '</span></div>';
     }).join('') + '</div>';
   }
   function personSheet(id) {
@@ -2062,6 +2149,8 @@ body.hi .bot button span,body.hi .bot button{font-size:10.5px}
     var m = x.month, ph = digits(x.phone);
     var h = '<h3 style="margin:4px 0 2px">' + esc(x.name) + '</h3><p class="small" style="margin:0 0 12px">' + esc(x.id) + ' · ' + esc(x.roles.join(', ')) + (x.store ? ' · ' + esc(x.store) : '') + '</p>' +
       '<div class="g3"><div class="stat"><span>Present</span><b>' + m.present + '</b></div><div class="stat"><span>Half day</span><b>' + m.half + '</b></div><div class="stat"><span>Leave</span><b>' + m.leave + '</b></div><div class="stat"><span>Week off</span><b>' + m.off + '</b></div><div class="stat"><span>Late</span><b>' + m.late + '</b></div><div class="stat"><span>Not marked</span><b class="' + (m.unmarked ? 'bad' : '') + '">' + m.unmarked + '</b></div></div>';
+    if (x.check) h += '<div class="card mt" style="box-shadow:none;background:var(--fill)"><div class="row"><b>Today’s checklist</b><span class="tag t-' + (x.check.done >= x.check.total ? 'ok' : x.check.done ? 'warn' : 'mut') + '">' + x.check.done + ' of ' + x.check.total + '</span></div>' + (x.check.items && x.check.items.length ? x.check.items.map(function (t) { return '<div class="small" style="white-space:normal;margin-top:4px">✔ ' + esc(t) + '</div>'; }).join('') : '<div class="small">Nothing ticked yet today.</div>') + '</div>';
+    if (x.check) h += '<div class="card mt" style="box-shadow:none;background:var(--fill)"><div class="row"><b>Today’s checklist</b><span class="tag t-' + (x.check.done >= x.check.total ? 'ok' : x.check.done ? 'warn' : 'mut') + '">' + x.check.done + ' of ' + x.check.total + '</span></div>' + (x.check.items && x.check.items.length ? x.check.items.map(function (t) { return '<div class="small" style="white-space:normal;margin-top:4px">✔ ' + esc(t) + '</div>'; }).join('') : '<div class="small">Nothing ticked yet today.</div>') + '</div>';
     if (ph || x.email) h += '<div class="card mt" style="box-shadow:none;background:var(--fill)">' + (ph ? '<div class="kv"><span>Phone</span><span>' + esc(ph) + '</span></div>' : '') + (x.email ? '<div class="kv"><span>Email</span><span>' + esc(x.email) + '</span></div>' : '') + '</div>';
     else h += '<p class="hint">No phone or email added yet.</p>';
     h += '<div class="act">' + (ph ? '<a href="tel:' + ph + '">' + ic('phone') + ' Call</a><a class="go" href="https://wa.me/91' + ph + '" target="_blank" rel="noopener">' + ic('msg') + ' WhatsApp</a>' : '') + (x.email ? '<a href="mailto:' + esc(x.email) + '">Email</a>' : '') + '<button id="pvCal">' + ic('cal') + ' Attendance</button></div><button class="btn sec" id="shX">Close</button>';
