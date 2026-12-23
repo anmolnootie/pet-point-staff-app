@@ -328,6 +328,37 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "e.g. PP014": "जैसे PP014",
 "Preview only.": "सिर्फ़ प्रीव्यू।",
 "Language": "भाषा",
+"Receive stock": "माल प्राप्त करें",
+"Check what arrived against the order": "ऑर्डर के हिसाब से आया माल जाँचें",
+"Check a delivery against the order": "ऑर्डर के हिसाब से आई डिलीवरी जाँचें",
+"Orders to receive": "प्राप्त करने वाले ऑर्डर",
+"No orders waiting to be received.": "प्राप्त करने के लिए कोई ऑर्डर बाकी नहीं।",
+"Overdue": "देरी",
+"Stock came without an order": "बिना ऑर्डर के माल आया",
+"Stock without an order": "बिना ऑर्डर का माल",
+"Add every item that came": "जो भी सामान आया, सब जोड़ें",
+"Vendor name": "वेंडर का नाम",
+"Received": "प्राप्त",
+"Damaged": "खराब",
+"Note (optional)": "नोट (ज़रूरी नहीं)",
+"Extra items": "अतिरिक्त सामान",
+"Remove": "हटाएँ",
+"Add item not in this order": "इस ऑर्डर में न होने वाला सामान जोड़ें",
+"Verified and done": "जाँच हो गई, पूरा करें",
+"Go back": "वापस जाएँ",
+"Search product name, code or barcode": "प्रोडक्ट का नाम, कोड या बारकोड खोजें",
+"Not in list – type the name": "सूची में नहीं – नाम लिखें",
+"Not in product list": "प्रोडक्ट सूची में नहीं",
+"Quantity received": "प्राप्त मात्रा",
+"Photo of the item": "सामान की फ़ोटो",
+"Add item": "सामान जोड़ें",
+"Save this receipt?": "यह रसीद सेव करें?",
+"Yes, save": "हाँ, सेव करें",
+"Stock received and saved.": "माल की प्राप्ति सेव हो गई।",
+"Enter the vendor name.": "वेंडर का नाम लिखें।",
+"Add at least one item.": "कम से कम एक सामान जोड़ें।",
+"Enter the quantity received.": "प्राप्त मात्रा लिखें।",
+"Damaged is more than received.": "खराब माल प्राप्त माल से ज़्यादा है।",
 "Language / भाषा": "भाषा / Language",
 "Choose the language of the app.": "ऐप की भाषा चुनें।",
 "Pet Point Staff": "पेट पॉइंट स्टाफ",
@@ -1200,7 +1231,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     }
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-sb]'); if (!b) return; st.store = b.getAttribute('data-sb'); go(page); });
-  var STOREACT = { drr: 1, expense: 1, expenseMine: 1, cashPrep: 1, cashSave: 1, cashMine: 1, issue: 1, issueMine: 1, demand: 1, demandMine: 1, supply: 1, supplyMine: 1, reviewMine: 1, photos: 1, checklist: 1, review: 1, clinicVisit: 1, clinicToday: 1, clinicFollowups: 1, clinicDone: 1, clinicCustomers: 1, clinicVax: 1 };
+  var STOREACT = { drr: 1, expense: 1, expenseMine: 1, cashPrep: 1, cashSave: 1, cashMine: 1, issue: 1, issueMine: 1, demand: 1, demandMine: 1, rcvList: 1, rcvOpen: 1, rcvProducts: 1, rcvSave: 1, supply: 1, supplyMine: 1, reviewMine: 1, photos: 1, checklist: 1, review: 1, clinicVisit: 1, clinicToday: 1, clinicFollowups: 1, clinicDone: 1, clinicCustomers: 1, clinicVax: 1 };
 
   function call(action, payload, ok, quiet) {
     if (!quiet) { if (inflight[action]) { toast('Still working on your last tap. Please wait.'); return; } inflight[action] = 1; }
@@ -1248,7 +1279,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   }
 
   /* ───── navigation ───── */
-  var TITLES = { hqcheck: 'HQ check', home: 'Pet Point', attend: 'Attendance', photos: 'Daily store photos', inc: 'My incentive', approve: 'Approvals', review: 'Google reviews', demand: 'Stock demand', supply: 'Store supplies', reimb: 'Reimbursement', help: 'Help desk', cash: 'Cash & bank', issue: 'Store issue', check: 'Daily checklist', drr: 'Daily report', payout: 'Payout', account: 'My account', clinic: 'Clinic desk', dash: 'Dashboard', leave: 'Leave', incplan: 'Incentive structure', ann: 'Announcements' };
+  var TITLES = { hqcheck: 'HQ check', home: 'Pet Point', attend: 'Attendance', photos: 'Daily store photos', inc: 'My incentive', approve: 'Approvals', review: 'Google reviews', demand: 'Stock demand', receive: 'Receive stock', supply: 'Store supplies', reimb: 'Reimbursement', help: 'Help desk', cash: 'Cash & bank', issue: 'Store issue', check: 'Daily checklist', drr: 'Daily report', payout: 'Payout', account: 'My account', clinic: 'Clinic desk', dash: 'Dashboard', leave: 'Leave', incplan: 'Incentive structure', ann: 'Announcements' };
   /* five-slot footer: Home · tab · CENTRE · tab · Account. Attendance sits in the centre for everyone who has it. */
   var NAVSPEC = function () {
     var c = [];
@@ -1280,7 +1311,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     $('bk').classList.toggle('hide', p === 'home'); $('lg').classList.toggle('hide', p !== 'home');
     document.querySelectorAll('#navIn button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-nv') === navOf(p)); });
     window.scrollTo(0, 0);
-    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan, storeloc: renderStoreLoc, ann: renderAnn })[p]();
+    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, receive: renderReceive, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan, storeloc: renderStoreLoc, ann: renderAnn })[p]();
   }
   $('bk').innerHTML = ic('back');
   $('bk').onclick = function () { if (st.force) return; go('home'); };
@@ -1288,7 +1319,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 
   /* ───── home: only what this role can do ───── */
   var ROLE_NAME = { 'Manager': 'Store Manager', 'Helper': 'Store Helper', 'Groomer': 'Groomer', 'Head Groomer': 'Head Groomer', 'Vet': 'Veterinarian', 'Paravet': 'Paravet', 'Head Office': 'Head Office', 'Owner': 'CEO', 'HR': 'HR' };
-  var COL = { hqcheck: 'c5', supply: 'c2', reimb: 'c7', help: 'c6', cash: 'c4', attendance: 'c1', clinic: 'c2', photos: 'c3', drr: 'c4', checklist: 'c5', leave: 'c8', incplan: 'c10', approve: 'c6', inc: 'c7', review: 'c8', demand: 'c10', issue: 'c9', payout: 'c10', storeloc: 'c3', dash: 'c4', ann: 'c3' };
+  var COL = { hqcheck: 'c5', supply: 'c2', reimb: 'c7', help: 'c6', cash: 'c4', attendance: 'c1', clinic: 'c2', photos: 'c3', drr: 'c4', checklist: 'c5', leave: 'c8', incplan: 'c10', approve: 'c6', inc: 'c7', review: 'c8', demand: 'c10', receive: 'c1', issue: 'c9', payout: 'c10', storeloc: 'c3', dash: 'c4', ann: 'c3' };
   function renderHome() {
     var me = B.me, hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     var defs = {
@@ -1303,6 +1334,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       inc: ['inc', 'award', 'My incentive', 'Log work and track approvals'],
       review: ['review', 'star', 'Google reviews', B.reviews != null ? B.reviews + ' this month' : ''],
       demand: ['demand', 'box', 'Stock demand', 'Request products for the store'],
+      receive: ['receive', 'box', 'Receive stock', 'Check a delivery against the order'],
       issue: ['issue', 'tool', 'Store issue', 'Equipment, materials, repairs'],
       supply: ['supply', 'bag', 'Store supplies', 'Grooming materials, mops, dustbins, stands'],
       reimb: ['reimb', 'wallet', 'Reimbursement', me.ho ? 'Expense claims to approve' : 'Claim money you spent for the store'],
@@ -1315,7 +1347,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       dash: ['dash', 'chart', 'Dashboard', me.ho ? 'Sales, targets and staff across stores' : (role('HR') ? 'Attendance and staff directory' : 'Your store at a glance')]
     };
     var has2 = function (k) { return k === 'ann' || has(k); };
-    var order = ['dash', 'ann', 'attendance', 'leave', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'incplan', 'issue', 'demand', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout', 'storeloc'].filter(has2);
+    var order = ['dash', 'ann', 'attendance', 'leave', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'incplan', 'issue', 'demand', 'receive', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout', 'storeloc'].filter(has2);
     var ini = me.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
     var h = '<div class="hero"><div class="av">' + esc(ini) + '</div><div><h3>' + greet + ', ' + esc(me.name.split(' ')[0]) + '</h3><p>' + esc(me.roles.map(function (r) { return ROLE_NAME[r] || r; }).join(' · ')) + (B.store ? ' · ' + esc(B.store.name) : '') + '</p></div></div>';
     if (!me.dp && !me.hasDp) h += '<button class="card" data-go="account" style="width:100%;text-align:left;border-left:4px solid #e11d48"><b>Add your profile picture</b><div class="small">Takes 10 seconds. Tap here and take your photo.</div></button>';
@@ -1325,7 +1357,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       h += '<div class="status"><div class="stat" data-go="attend"><span>Attendance</span><b>' + (B.attendance && B.attendance.open ? 'On duty' : B.attendance && B.attendance.in ? 'Checked out' : 'Not in') + '</b><div class="small">' + (B.attendance && B.attendance.open ? 'Since ' + esc(B.attendance.in) : B.attendance && B.attendance.in ? 'Out ' + esc(B.attendance.out) : 'Tap Attendance') + '</div></div>' +
         '<div class="stat"><span>Google reviews</span><b>' + rv + ' / ' + mn + '</b><div class="bar"><i style="width:' + pc + '%"></i></div></div></div>';
     }
-    var sections = [['Overview', ['dash', 'ann']], ['My day', ['attendance', 'leave', 'checklist']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck']], ['Team', ['approve']], ['Work', ['inc', 'incplan', 'review']], ['Requests', ['demand', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout', 'storeloc']]];
+    var sections = [['Overview', ['dash', 'ann']], ['My day', ['attendance', 'leave', 'checklist']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck']], ['Team', ['approve']], ['Work', ['inc', 'incplan', 'review']], ['Requests', ['demand', 'receive', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout', 'storeloc']]];
     sections.forEach(function (s) {
       var rows = s[1].filter(has2);
       if (!rows.length) return;
@@ -2157,6 +2189,116 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
           '<div class="kv"><span>Bills</span><span>Register ' + x.hqBills + ' · Store ' + (x.storeBills === '' ? '<i>blank</i>' : x.storeBills) + '</span></div><ul style="padding-left:18px;white-space:normal">' + (x.issues || '').split(' | ').map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="hint">The register is the truth. If your report was wrong, tell head office what the right figure is.</p>');
       };
     });
+  }
+
+  /* ───── receive stock: check a delivery against the order ───── */
+  function rcNum(v) { var n = parseFloat(v); return isFinite(n) && n >= 0 ? n : 0; }
+  function renderReceive() {
+    st.rc = null;
+    view('<h1>Receive stock</h1><p class="sub">Check what arrived against the order</p><div id="rcBody"></div>');
+    call('rcvList', {}, function (r) {
+      if (!$('rcBody')) return;
+      var h = '<h2>Orders to receive</h2>';
+      h += r.pos.length ? '<div class="list">' + r.pos.map(function (o) {
+        return '<div class="li" data-rcpo="' + esc(o.po) + '"><div class="tx"><b>' + esc(o.po) + ' · ' + esc(o.vendor) + '</b><span>' + o.items + ' item' + (o.items > 1 ? 's' : '') + ' · Deliver by ' + esc(o.deliverBy ? dt(o.deliverBy) : '–') + '</span></div>' + (o.overdue ? '<span class="tag t-bad">Overdue</span>' : '') + '</div>';
+      }).join('') + '</div>' : '<div class="card"><p class="hint" style="margin:0">No orders waiting to be received.</p></div>';
+      h += '<button class="btn ghost" id="rcNoPo" style="margin-top:12px">Stock came without an order</button>';
+      $('rcBody').innerHTML = h;
+      $('rcBody').onclick = function (e) {
+        var p = e.target.closest('[data-rcpo]');
+        if (p) { call('rcvOpen', { po: p.getAttribute('data-rcpo') }, function (o) {
+          st.rc = { po: o.po, vendor: o.vendor, items: o.items.map(function (x) { x.rec = x.ordered; x.dmg = 0; x.note = ''; return x; }), extras: [] }; rcForm(); }); return; }
+        if (e.target.closest('#rcNoPo')) { st.rc = { po: '', vendor: '', items: [], extras: [] }; rcForm(); }
+      };
+    });
+  }
+  function rcForm() {
+    var R = st.rc, h = '<h1>' + (R.po ? esc(R.po) : 'Stock without an order') + '</h1><p class="sub">' + (R.po ? esc(R.vendor) : 'Add every item that came') + '</p>';
+    if (!R.po) h += '<div class="card"><label class="small">Vendor name</label><input id="rcVend" maxlength="80" value="' + esc(R.vendor) + '" autocomplete="off"></div>';
+    h += R.items.map(function (x, i) {
+      return '<div class="item"><b>' + esc(x.product) + '</b><div class="small">' + (x.pack ? esc(x.pack) + ' · ' : '') + 'Ordered ' + fmt(x.ordered) + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"><div><label class="small">Received</label><input type="number" inputmode="decimal" min="0" data-rcr="' + i + '" value="' + x.rec + '"></div>' +
+        '<div><label class="small">Damaged</label><input type="number" inputmode="decimal" min="0" data-rcd="' + i + '" value="' + x.dmg + '"></div></div>' +
+        '<input data-rcn="' + i + '" maxlength="200" placeholder="Note (optional)" style="margin-top:8px" value="' + esc(x.note) + '"></div>';
+    }).join('');
+    h += '<div id="rcEx"></div><button class="btn ghost" id="rcAdd" style="margin-top:12px">Add item not in this order</button><button class="btn" id="rcDone" style="margin-top:10px">Verified and done</button><button class="btn sec" id="rcBack" style="margin-top:8px">Go back</button>';
+    view(h);
+    rcExtras();
+    var V = $('view');
+    V.oninput = function (e) {
+      var t = e.target, i;
+      if (t.id === 'rcVend') { R.vendor = t.value; return; }
+      if ((i = t.getAttribute('data-rcr')) !== null) R.items[+i].rec = rcNum(t.value);
+      else if ((i = t.getAttribute('data-rcd')) !== null) R.items[+i].dmg = rcNum(t.value);
+      else if ((i = t.getAttribute('data-rcn')) !== null) R.items[+i].note = t.value;
+    };
+    $('rcBack').onclick = renderReceive;
+    $('rcAdd').onclick = rcAddItem;
+    $('rcDone').onclick = rcConfirm;
+  }
+  function rcExtras() {
+    var R = st.rc, el = $('rcEx'); if (!el) return;
+    el.innerHTML = R.extras.length ? '<h2>Extra items</h2>' + R.extras.map(function (x, i) {
+      return '<div class="item"><div class="row"><div><b>' + esc(x.product) + '</b><div class="small">' + (x.code ? esc(x.code) + ' · ' : 'Not in list · ') + 'Received ' + fmt(x.received) + (x.damaged ? ' · Damaged ' + fmt(x.damaged) : '') + '</div></div><button class="chip" data-rcx="' + i + '">Remove</button></div></div>';
+    }).join('') : '';
+    el.onclick = function (e) { var b = e.target.closest('[data-rcx]'); if (b) { R.extras.splice(+b.getAttribute('data-rcx'), 1); rcExtras(); } };
+  }
+  function rcAddItem() {
+    var X = st.rcx = { code: '', product: '', brand: '', photo: null }, timer = null;
+    sheetOpen('<h2>Add item not in this order</h2><input type="search" id="rcQ" placeholder="Search product name, code or barcode" autocomplete="off"><div id="rcRes"></div><div id="rcSel"></div>');
+    var pick = function (code, name, brand) {
+      X.code = code; X.product = name; X.brand = brand;
+      $('rcRes').innerHTML = '';
+      $('rcSel').innerHTML = '<div class="card" style="margin-top:10px"><b>' + esc(name) + '</b>' + (brand ? '<div class="small">' + esc(brand) + (code ? ' · ' + esc(code) : '') + '</div>' : (code ? '<div class="small">' + esc(code) + '</div>' : '<div class="small">Not in product list</div>')) +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"><div><label class="small">Quantity received</label><input type="number" inputmode="decimal" min="0" id="rcXq" value="1"></div><div><label class="small">Damaged</label><input type="number" inputmode="decimal" min="0" id="rcXd" value="0"></div></div>' +
+        '<input id="rcXn" maxlength="200" placeholder="Note (optional)" style="margin-top:8px">' +
+        (code ? '' : '<label class="small" style="display:block;margin-top:8px">Photo of the item</label><input type="file" accept="image/*" capture="environment" id="rcXp">') +
+        '<div id="rcXi"></div><button class="btn" id="rcXgo" style="margin-top:10px">Add item</button></div>';
+      if ($('rcXp')) $('rcXp').onchange = function () { var f = this.files && this.files[0]; if (f) compress(f, function (p) { X.photo = p; $('rcXi').innerHTML = '<img src="' + p.url + '" style="max-width:100%;max-height:140px;border-radius:12px;margin-top:8px">'; }); };
+      $('rcXgo').onclick = function () {
+        var q = rcNum($('rcXq').value), d = rcNum($('rcXd').value);
+        if (!(q > 0)) { toast('Enter the quantity received.'); return; }
+        if (d > q) { toast('Damaged is more than received.'); return; }
+        st.rc.extras.push({ code: X.code, product: X.product, brand: X.brand, received: q, damaged: d, note: $('rcXn').value.trim(), photo: X.photo });
+        sheetClose(); rcExtras();
+      };
+    };
+    $('rcQ').oninput = function () {
+      clearTimeout(timer); var q = this.value.trim();
+      timer = setTimeout(function () {
+        if (q.length < 2) { $('rcRes').innerHTML = ''; return; }
+        call('rcvProducts', { q: q }, function (r) {
+          if (!$('rcRes')) return;
+          $('rcRes').innerHTML = r.rows.map(function (p, i) { return '<div class="prod" data-rcp="' + i + '"><div class="pt"><b>' + esc(p.name) + '</b><span>' + (p.brand ? esc(p.brand) + ' · ' : '') + esc(p.code) + '</span></div></div>'; }).join('') +
+            '<div class="prod" data-rcnew="1"><div class="pt"><b>Not in list – type the name</b><span>' + esc(q) + '</span></div></div>';
+          $('rcRes').onclick = function (e) {
+            var a = e.target.closest('[data-rcp]'), n = e.target.closest('[data-rcnew]');
+            if (a) { var p = r.rows[+a.getAttribute('data-rcp')]; pick(p.code, p.name, p.brand); } else if (n) pick('', q, '');
+          };
+        }, true);
+      }, 280);
+    };
+  }
+  function rcConfirm() {
+    var R = st.rc, i, short = 0, dmg = 0, over = 0;
+    if (!R.po && !R.vendor.trim()) { toast('Enter the vendor name.'); return; }
+    if (!R.po && !R.extras.length) { toast('Add at least one item.'); return; }
+    for (i = 0; i < R.items.length; i++) {
+      var x = R.items[i];
+      if (x.dmg > x.rec) { toast('Damaged is more than received for ' + x.product + '.'); return; }
+      if (x.rec < x.ordered) short++; if (x.rec > x.ordered) over++; if (x.dmg > 0) dmg++;
+    }
+    R.extras.forEach(function (x) { if (x.damaged > 0) dmg++; });
+    var bits = [R.items.length + ' item' + (R.items.length === 1 ? '' : 's') + ' from the order'];
+    if (short) bits.push(short + ' short'); if (over) bits.push(over + ' above ordered'); if (dmg) bits.push(dmg + ' with damage'); if (R.extras.length) bits.push(R.extras.length + ' extra');
+    sheetOpen('<h2>Save this receipt?</h2><p class="small">' + esc(bits.join(' · ')) + '. It cannot be changed after saving.</p><button class="btn" id="rcYes">Yes, save</button><button class="btn sec" id="rcNo" style="margin-top:8px">Go back</button>');
+    $('rcNo').onclick = sheetClose;
+    $('rcYes').onclick = function () {
+      this.disabled = true; sheetClose();
+      call('rcvSave', { po: R.po, vendor: R.vendor.trim(), lines: R.items.map(function (x) { return { code: x.code, product: x.product, received: x.rec, damaged: x.dmg, note: x.note }; }),
+        extras: R.extras.map(function (x) { return { code: x.code, product: x.product, brand: x.brand, received: x.received, damaged: x.damaged, note: x.note, photo: x.photo ? { mime: x.photo.mime, b64: x.photo.b64 } : null }; }) },
+        function () { st.rc = null; toast('Stock received and saved.'); renderReceive(); });
+    };
   }
 
   /* ───── stock demand: search the full catalogue, brand + MRP, urgency ───── */
