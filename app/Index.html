@@ -704,6 +704,8 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Sales, bills, cash, banking": "सेल्स, बिल, कैश, बैंकिंग",
 "Daily reporting": "रोज़ की रिपोर्टिंग",
 "Daily sales report": "रोज़ की सेल्स रिपोर्ट",
+"Vasy net sale for the day: after returns, without B2B or store transfers.": "Vasy की उस दिन की नेट बिक्री: रिटर्न घटाकर, B2B या स्टोर ट्रांसफ़र छोड़कर।",
+"Leave no box empty. Type 0 if there is nothing.": "कोई ख़ाना ख़ाली न छोड़ें। कुछ न हो तो 0 लिखें।",
 "Grooming report": "ग्रूमिंग रिपोर्ट",
 "Grooming": "ग्रूमिंग",
 "Grooming amount": "ग्रूमिंग रकम",
@@ -2520,7 +2522,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   function renderDrr() {
     var full = B.drrMode === 'full', f = full ? DRR_ALL : DRR_ALL.filter(function (x) { return x[0] === 'groomCases' || x[0] === 'groomAmt'; });
     view('<h1>' + (full ? 'Daily sales report' : 'Grooming report') + '</h1><p class="sub">' + (full ? 'Sent to head office and the store group. Bank deposit, cash in register and expenses come from Cash &amp; bank.' : 'Fills the grooming figures in today\'s store report. The manager adds sales, cash and banking.') + '</p><div class="card"><label>Date</label><input type="date" id="drD" value="' + ymd(new Date()) + '" max="' + ymd(new Date()) + '">' +
-      f.map(function (x) { return '<label>' + x[1] + '</label><input type="number" inputmode="decimal" data-k="' + x[0] + '">'; }).join('') + '<button class="btn" id="drGo">Submit</button></div><div id="drOut"></div>');
+      f.map(function (x) { return '<label>' + x[1] + '</label><input type="number" inputmode="decimal" data-k="' + x[0] + '">' + (x[0] === 'total' ? '<p class="small" style="margin:4px 0 0">Vasy net sale for the day: after returns, without B2B or store transfers.</p>' : ''); }).join('') + '<p class="small" style="margin:8px 0 0">Leave no box empty. Type 0 if there is nothing.</p>' + '<button class="btn" id="drGo">Submit</button></div><div id="drOut"></div>');
     $('drGo').onclick = function () {
       var p = { date: $('drD').value }; $('view').querySelectorAll('[data-k]').forEach(function (i) { p[i.getAttribute('data-k')] = i.value.trim(); });
       call('drr', p, function (r) { $('drOut').innerHTML = '<div class="card"><b>' + (r.updated ? 'Report updated' : 'Report submitted') + '</b><pre style="white-space:pre-wrap;font:14px/1.45 system-ui;margin:10px 0 0">' + esc(r.msg) + '</pre>' + (full ? '<button class="btn ghost" id="drCp">Copy message</button>' : '') + '</div>';
