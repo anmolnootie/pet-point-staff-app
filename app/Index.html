@@ -92,9 +92,9 @@ nav.bot button.on{color:var(--red)}nav.bot button.on svg{transform:translateY(-1
 nav.bot button.fab{margin-top:-30px;padding:0;min-width:0;color:#fff}
 nav.bot button.fab .fb{width:60px;height:60px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(215,38,30,.4);border:4px solid #fff}
 nav.bot button.fab span{color:var(--mut);margin-top:3px}nav.bot button.fab.on span{color:var(--red)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#171A21;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;z-index:20;display:none;max-width:90%;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#171A21;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;z-index:60;display:none;max-width:90%;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 button.ld,.btn.ld{position:relative;pointer-events:none;opacity:.75}.btn.ld:after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;animation:sp .7s linear infinite}
-#busy{position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:30;display:none;align-items:center;justify-content:center;font-weight:600;color:var(--sub);flex-direction:column;gap:12px}#busy.show{display:flex}
+#busy{position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:55;display:none;align-items:center;justify-content:center;font-weight:600;color:var(--sub);flex-direction:column;gap:12px}#busy.show{display:flex}
 #busy:before{content:"";width:34px;height:34px;border-radius:50%;border:4px solid #F0D7D3;border-top-color:var(--red);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #EEF0F4;font-size:14px}.kv:first-child{border-top:0}.kv span:first-child{color:var(--sub)}
@@ -235,7 +235,7 @@ input,textarea,select{padding:9px 12px;min-height:44px;border-radius:12px}textar
 nav.bot{bottom:8px;border-radius:22px;left:10px;right:10px}nav.bot .wrap{padding:3px 6px}nav.bot button{padding:4px 10px;min-width:56px;font-size:10.5px}
 nav.bot button.fab{margin-top:-24px}nav.bot button.fab .fb{width:52px;height:52px;border-width:3px}
 #toast{bottom:86px;padding:10px 16px;font-size:13.5px}
-.fab2{bottom:calc(78px + env(safe-area-inset-bottom));width:50px;height:50px}
+.fab2{bottom:calc(78px + env(safe-area-inset-bottom));width:50px;height:50px}.addrow{display:flex;justify-content:flex-end;margin:0 0 10px}.addbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:0;border-radius:999px;background:#1769c2;color:#fff;font-weight:600;font-size:13px;cursor:pointer}.addbtn svg{width:16px;height:16px}
 
 /* ===== polish: colour, depth, hierarchy (brand red/orange kept) ===== */
 :root{--grad:linear-gradient(135deg,#D7261E 0%,#EE4B26 100%);--bg:#F4F5F9;--ink:#1A1D26;--sub:#667085;--sh:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.06);--ring:0 0 0 3px rgba(241,90,41,.18)}
@@ -283,6 +283,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 .afiles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .afile{display:inline-flex;align-items:center;gap:6px;border:0;background:#EEF0F5;color:#344054;border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;max-width:100%}.afile svg{width:16px;height:16px;flex:none;color:#D7261E}.afile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.afile button{border:0;background:none;padding:0;display:flex;color:#98A2B3}
 .afile.on{cursor:default;margin:0 6px 6px 0}
+.icdt{text-align:right;line-height:1.1}.icdt small{display:block;font-size:11px;color:var(--sub)}.icdt b{font-size:22px}.icdrow{display:flex;gap:8px;align-items:center;margin-top:8px}.icdrow .btn{margin:0;flex:1}.icdok{background:#ecfdf3;color:#15803d;border-radius:10px;padding:8px 10px;margin-top:8px}.icdtag{color:#b45309;margin-top:4px}.icdlock .icdrow,.icdlock [data-addamt]{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -383,6 +384,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Daily checklist": "रोज़ की चेकलिस्ट",
 "My daily checklist": "मेरी रोज़ की चेकलिस्ट",
 "Apply for leave": "छुट्टी के लिए आवेदन",
+"New announcement": "नई सूचना",
 "Incentive structure": "इंसेंटिव का ढाँचा",
 "Type of leave": "छुट्टी का प्रकार",
 "Casual leave": "आकस्मिक छुट्टी",
@@ -632,6 +634,9 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Request pending": "रिक्वेस्ट लंबित",
 "Send to HR": "एचआर को भेजें",
 "Short reason for HR": "एचआर के लिए छोटा कारण",
+"Reason (needed)": "कारण (ज़रूरी)",
+"Example: I was at the store but forgot to check in": "जैसे: मैं स्टोर पर था/थी पर चेक इन करना भूल गया/गई",
+"No requests are waiting. Tap Apply for leave to ask for a day off.": "कोई अनुरोध बाकी नहीं है। छुट्टी के लिए Apply for leave दबाएँ।",
 "Ask HR": "एचआर से पूछें",
 "Present": "उपस्थित",
 "Late": "देर से",
@@ -673,6 +678,14 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Enter your work for the day. Your store manager approves it.": "आज का काम दर्ज करें। आपका स्टोर मैनेजर इसे अप्रूव करेगा।",
 "Counts approved entries only. The final amount is set after the month is checked.": "सिर्फ़ अप्रूव हुई एंट्री गिनी जाती हैं। अंतिम रकम महीने की जाँच के बाद तय होती है।",
 "Save counts": "गिनती सेव करें",
+"Add your work as you do it. Your store manager approves it.": "जैसे-जैसे काम करें, यहाँ जोड़ते जाएँ। आपका स्टोर मैनेजर इसे अप्रूव करेगा।",
+"Save day's total": "दिन का कुल सेव करें",
+"At the end of the day, check each total and save it. You can change it until your manager approves.": "दिन के अंत में हर कुल गिनती जाँचें और सेव करें। मैनेजर के अप्रूव करने तक आप इसे बदल सकते हैं।",
+"Check each count and change it if needed.": "हर गिनती जाँचें और ज़रूरत हो तो बदलें।",
+"Add between 1 and 100 at a time.": "एक बार में 1 से 100 तक जोड़ें।",
+"Enter a count between 0 and 500.": "0 से 500 के बीच गिनती लिखें।",
+"Loading your counts. Try again in a moment.": "आपकी गिनती लोड हो रही है। थोड़ी देर में फिर कोशिश करें।",
+"Your manager has already approved these counts.": "आपके मैनेजर ने ये गिनती पहले ही अप्रूव कर दी है।",
 "Enter at least one count.": "कम से कम एक गिनती भरें।",
 "Entry deleted": "एंट्री हटा दी गई",
 "Tap again to delete": "हटाने के लिए फिर टैप करें",
@@ -853,6 +866,10 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Vaccination": "टीकाकरण",
 "Service": "सेवा",
 "Select the species.": "प्रजाति चुनें।",
+"Breed": "नस्ल",
+"Enter the breed.": "नस्ल लिखें।",
+"Search or type the breed": "नस्ल खोजें या लिखें",
+"Type the breed name in place of Other.": "Other की जगह नस्ल का नाम लिखें।",
 "Select Vaccination or Procedure.": "टीकाकरण या प्रक्रिया चुनें।",
 "Follow-up date": "फ़ॉलो-अप की तारीख",
 "Next vaccine due": "अगला टीका कब है",
@@ -1225,7 +1242,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   };
   function ic(n) { return '<svg class="i" viewBox="0 0 24 24">' + (ICON[n] || '') + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function toast(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3500); }
+  function toast(m) { clearLd(); var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3500); }
   function busy(on, t) { $('busyT').textContent = t || 'Please wait… do not tap again'; $('busy').classList.toggle('show', on); if (!on) clearLd(); }
   /* instant feedback on any button tap: the button shows a spinner and cannot be tapped twice */
   var ldBtn = null, ldTimer = 0;
@@ -1508,7 +1525,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   function renderAnn() {
     st.annMonth = st.annMonth || ymd(new Date()).slice(0, 7);
     var canPost = !!B.me.ho, y = +st.annMonth.slice(0, 4), m = +st.annMonth.slice(5, 7);
-    view('<div class="annhd"><h1>Announcements</h1><div class="monthpick"><button data-am="-1">' + ic('left') + '</button><b>' + MONF[m - 1].slice(0, 3) + ' ' + y + '</b><button data-am="1">' + ic('chev') + '</button></div></div><div id="annBox"><p class="hint">Loading…</p></div>' + (canPost ? '<button class="fab2" id="annNew" aria-label="New announcement">' + ic('plus') + '</button>' : ''));
+    view('<div class="annhd"><h1>Announcements</h1><div class="monthpick"><button data-am="-1">' + ic('left') + '</button><b>' + MONF[m - 1].slice(0, 3) + ' ' + y + '</b><button data-am="1">' + ic('chev') + '</button></div></div>' + (canPost ? '<div class="addrow"><button class="addbtn" id="annNew">' + ic('plus') + 'New announcement</button></div>' : '') + '<div id="annBox"><p class="hint">Loading…</p></div>');
     $('view').querySelector('.annhd').onclick = function (e) { var b = e.target.closest('[data-am]'); if (!b) return; st.annMonth = shiftMonth(st.annMonth, +b.getAttribute('data-am')); renderAnn(); };
     if ($('annNew')) $('annNew').onclick = annCompose;
     call('annList', { month: st.annMonth }, function (r) {
@@ -1723,13 +1740,13 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     if (canReq && !(rq && rq.status === 'Pending')) {
       st.reqType = '';
       h += '<h2 style="margin:16px 0 8px">Ask HR</h2><div class="chips" id="rqT">' + REQT.filter(function (t) { return !(x.sessions && x.sessions.length && (t[0] === 'Leave' || t[0] === 'Week Off')) && !(iso > r.today && t[0] === 'Present'); }).map(function (t) { return '<button class="chip" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-        '<label>Reason</label><input id="rqN" placeholder="Short reason for HR"><button class="btn" id="rqGo">Send to HR</button>';
+        '<label>Reason (needed)</label><input id="rqN" maxlength="200" placeholder="Example: I was at the store but forgot to check in"><button class="btn" id="rqGo">Send to HR</button>';
     }
     h += '<button class="btn sec" id="rqX">Close</button>';
     sheetOpen(h); $('rqX').onclick = sheetClose;
     if ($('rqT')) {
       $('rqT').onclick = function (e) { var b = e.target.closest('[data-t]'); if (!b) return; st.reqType = b.getAttribute('data-t'); $('rqT').querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); }); };
-      $('rqGo').onclick = function () { if (!st.reqType) { toast('Choose what you are asking for.'); return; } call('attRequest', { date: iso, type: st.reqType, note: $('rqN').value }, function () { sheetClose(); toast('Sent to HR'); loadCal(emp); loadReqs(); }); };
+      $('rqGo').onclick = function () { if (!st.reqType) { toast('Choose what you are asking for.'); return; } if ($('rqN').value.trim().length < 3) { toast('Write a short reason for HR.'); $('rqN').focus(); return; } call('attRequest', { date: iso, type: st.reqType, note: $('rqN').value }, function () { sheetClose(); toast('Sent to HR'); loadCal(emp); loadReqs(); }); };
     }
   }
 
@@ -1738,7 +1755,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   function renderLeave() { view('<h1>Leave</h1><div id="lvPane"></div>'); leaveInto($('lvPane')); }
   function leaveInto(pane) {
     st.lvTab = st.lvTab || 'pending';
-    pane.innerHTML = '<div class="lvs" id="lvS"></div><div class="tabs2" id="lvTabs"><button data-t="pending">' + ic('clock') + ' Pending</button><button data-t="history">' + ic('check') + ' History</button></div><div id="lvL"><p class="hint">Loading…</p></div><button class="fab2" id="lvNew" aria-label="Apply for leave">' + ic('plus') + '</button>';
+    pane.innerHTML = '<div class="addrow"><button class="addbtn" id="lvNew">' + ic('plus') + 'Apply for leave</button></div><div class="lvs" id="lvS"></div><div class="tabs2" id="lvTabs"><button data-t="pending">' + ic('clock') + ' Pending</button><button data-t="history">' + ic('check') + ' History</button></div><div id="lvL"><p class="hint">Loading…</p></div>';
     $('lvNew').onclick = openLeaveForm;
     call('attReqMine', {}, function (r) {
       if (!$('lvL')) return;
@@ -1748,7 +1765,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       var draw = function () {
         $('lvTabs').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === st.lvTab); });
         var list = all.filter(function (x) { return st.lvTab === 'pending' ? x.status === 'Pending' : x.status !== 'Pending'; });
-        $('lvL').innerHTML = !list.length ? '<div class="annempty"><div class="ci">' + ic('sun') + '</div><h3>Nothing here</h3><p>' + (st.lvTab === 'pending' ? 'No requests are waiting. Tap + to apply for leave.' : 'Your past requests will show here.') + '</p></div>'
+        $('lvL').innerHTML = !list.length ? '<div class="annempty"><div class="ci">' + ic('sun') + '</div><h3>Nothing here</h3><p>' + (st.lvTab === 'pending' ? 'No requests are waiting. Tap Apply for leave to ask for a day off.' : 'Your past requests will show here.') + '</p></div>'
           : list.map(function (x) { var k = x.status === 'Approved' ? 'ok' : /^(Rejected|Cancelled)$/.test(x.status) ? 'bad' : 'warn'; return '<div class="lvc ' + k + '"><div class="tp"><div><b>' + esc(x.type) + ' · ' + esc(dlabel(x.date)) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) : '') + '</b><div class="small">' + (x.type === 'Leave' || x.type === 'Half Day' ? leaveDays(x) + (leaveDays(x) === 1 ? ' day' : ' days') : '') + '</div></div>' + stTag(x.status) + '</div><div class="small" style="margin-top:6px;white-space:normal">' + esc(x.note) + '</div>' + hq(x.remark) + delChip('attreq', x) + '</div>'; }).join('');
       };
       $('lvTabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (!b) return; st.lvTab = b.getAttribute('data-t'); draw(); };
@@ -1843,45 +1860,96 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     if (!B.items.length) { view('<h1>My incentive</h1><div class="card">No incentive items for your role.</div>'); return; }
     var max = ymd(new Date()), min = addDays(max, -(B.config.backdate || 3));
     if (!st.incDate || st.incDate < min || st.incDate > max) st.incDate = max;
-    var h = '<h1>My incentive</h1><p class="sub">Enter your work for the day. Your store manager approves it.</p><button class="card" data-go="incplan" style="width:100%;text-align:left;border-left:4px solid #f59e0b"><b>See how my incentive is calculated</b><div class="small">Rates, targets and conditions for your role</div></button><div class="card"><label>Work date</label>' +
-      '<div class="datebar"><button data-dd="-1"' + (st.incDate <= min ? ' disabled' : '') + '>' + ic('left') + '</button><div class="dbx"><b>' + esc(dlabel(st.incDate)) + '</b><small>' + dt(st.incDate) + ' ' + st.incDate.slice(0, 4) + '</small><input type="date" id="incDate" min="' + min + '" max="' + max + '" value="' + st.incDate + '"></div><button data-dd="1"' + (st.incDate >= max ? ' disabled' : '') + '>' + ic('chev') + '</button></div>';
+    if (!st.icd || st.icd.date !== st.incDate) st.icd = { date: st.incDate, items: null };
+    var cnt = B.items.filter(function (it) { return !it.needsAmount; }), amt = B.items.filter(function (it) { return it.needsAmount; });
+    var h = '<h1>My incentive</h1><p class="sub">Add your work as you do it. Your store manager approves it.</p><button class="card" data-go="incplan" style="width:100%;text-align:left;border-left:4px solid #f59e0b"><b>See how my incentive is calculated</b><div class="small">Rates, targets and conditions for your role</div></button><div class="card"><label>Work date</label>' +
+      '<div class="datebar"><button data-dd="-1"' + (st.incDate <= min ? ' disabled' : '') + '>' + ic('left') + '</button><div class="dbx"><b>' + esc(dlabel(st.incDate)) + '</b><small>' + dt(st.incDate) + ' ' + st.incDate.slice(0, 4) + '</small><input type="date" id="incDate" min="' + min + '" max="' + max + '" value="' + st.incDate + '"></div><button data-dd="1"' + (st.incDate >= max ? ' disabled' : '') + '>' + ic('chev') + '</button></div><div id="icdBar"></div>';
     var custOf = function (id) { var q = function (k) { var e = $('view').querySelector('[' + k + '="' + id + '"]'); return e ? e.value.trim() : ''; }; var c = { name: q('data-cn'), phone: q('data-cp'), pet: q('data-cpet') }; return (c.name || c.phone || c.pet) ? c : null; };
-    B.items.forEach(function (it) {
-      h += '<div class="item"><div class="row"><div><b>' + esc(it.label) + '</b>' + (it.labelHi ? '<div class="small hiLbl">' + esc(it.labelHi) + '</div>' : '') + '</div>' +
-        (it.needsAmount ? '' : '<div class="step"><button data-m="' + it.id + '">−</button><input type="number" inputmode="numeric" min="0" data-q="' + it.id + '" value="0"><button data-p="' + it.id + '">+</button></div>') + '</div>' +
-        (it.needsAmount ? '<label>Bill amount (₹)</label><input type="number" inputmode="decimal" data-a="' + it.id + '" placeholder="e.g. 10000">' : '') +
-        '<button class="linkbtn" data-cust="' + it.id + '">' + ic('plus') + ' Customer details (optional)</button><div class="cust hide" id="cu_' + it.id + '"><input data-cn="' + it.id + '" placeholder="Customer name" autocomplete="off"><input data-cp="' + it.id + '" type="tel" inputmode="numeric" maxlength="12" placeholder="Customer phone number"><input data-cpet="' + it.id + '" placeholder="Pet name"></div>' +
-        (it.needsAmount ? '<button class="btn sm" data-addamt="' + it.id + '">Add</button>' : '') + '</div>';
+    var custBox = function (it) { return '<button class="linkbtn" data-cust="' + it.id + '">' + ic('plus') + ' Customer details (optional)</button><div class="cust hide" id="cu_' + it.id + '"><input data-cn="' + it.id + '" placeholder="Customer name" autocomplete="off"><input data-cp="' + it.id + '" type="tel" inputmode="numeric" maxlength="12" placeholder="Customer phone number"><input data-cpet="' + it.id + '" placeholder="Pet name"></div>'; };
+    var head = function (it) { return '<div class="row"><div><b>' + esc(it.label) + '</b>' + (it.labelHi ? '<div class="small hiLbl">' + esc(it.labelHi) + '</div>' : '') + '</div><div class="icdt"><small>Today</small><b data-tot="' + it.id + '">…</b></div></div>'; };
+    cnt.forEach(function (it) {
+      h += '<div class="item" data-it="' + it.id + '">' + head(it) + '<div class="icdrow"><div class="step"><button data-m="' + it.id + '">−</button><input type="number" inputmode="numeric" min="1" max="100" data-q="' + it.id + '" value="1"><button data-p="' + it.id + '">+</button></div><button class="btn sm" data-add="' + it.id + '">Add</button></div>' + custBox(it) + '</div>';
     });
-    h += '<label>Note (optional)</label><input id="incNote"><button class="btn" id="incGo">Save counts</button></div><div id="incMine"></div>';
+    amt.forEach(function (it) {
+      h += '<div class="item" data-it="' + it.id + '">' + head(it) + '<label>Bill amount (₹)</label><input type="number" inputmode="decimal" data-a="' + it.id + '" placeholder="e.g. 10000">' + custBox(it) + '<button class="btn sm" data-addamt="' + it.id + '">Add</button></div>';
+    });
+    h += '<label>Note (optional)</label><input id="incNote">';
+    if (cnt.length) h += '<button class="btn" id="incDayGo">Save day\'s total</button><p class="small" style="margin:6px 0 0">At the end of the day, check each total and save it. You can change it until your manager approves.</p>';
+    h += '</div><div id="incMine"></div>';
     view(h);
+    var paint = function () {
+      var d = st.icd.items, any = '';
+      $('view').querySelectorAll('[data-tot]').forEach(function (e) {
+        var id = e.getAttribute('data-tot'), it = B.items.filter(function (i) { return i.id === id; })[0], x = d && d[id];
+        e.textContent = !d ? '…' : !x ? (it.needsAmount ? '₹0' : '0') : it.needsAmount ? '₹' + fmt(x.amount) : x.qty;
+        var card = e.closest('.item'), locked = x && x.status && x.status !== 'Pending';
+        card.classList.toggle('icdlock', !!locked);
+        var tag = card.querySelector('.icdtag'); if (tag) tag.remove();
+        if (locked) card.querySelector('.row').insertAdjacentHTML('afterend', '<div class="icdtag small">' + esc(x.status) + ' by your manager. Ask your manager to change it.</div>');
+        if (x && x.saved && !it.needsAmount) any = x.saved;
+      });
+      $('icdBar').innerHTML = any ? '<div class="icdok small">Day\'s total saved at ' + esc(any) + '. You can still change it until your manager approves.</div>' : '';
+    };
+    var loadDay = function () { var want = st.incDate; call('incDay', { date: want }, function (r) { if (st.incDate !== want || !$('icdBar')) return; st.icd = r; paint(); }, true); };
+    paint(); loadDay();
     $('incDate').onchange = function () { if (this.value >= min && this.value <= max) { st.incDate = this.value; renderInc(); } };
     $('view').onclick = function (e) {
       var dd = e.target.closest('[data-dd]'); if (dd && !dd.disabled) { st.incDate = addDays(st.incDate, +dd.getAttribute('data-dd')); renderInc(); return; }
-      var m = e.target.closest('[data-m]'), p = e.target.closest('[data-p]'), a = e.target.closest('[data-addamt]'), del = e.target.closest('[data-del]'), cb = e.target.closest('[data-cust]');
+      var m = e.target.closest('[data-m]'), p = e.target.closest('[data-p]'), ad = e.target.closest('[data-add]'), a = e.target.closest('[data-addamt]'), del = e.target.closest('[data-del]'), cb = e.target.closest('[data-cust]');
       if (cb) { $('cu_' + cb.getAttribute('data-cust')).classList.toggle('hide'); return; }
-      if (m || p) { var id = (m || p).getAttribute(m ? 'data-m' : 'data-p'), inp = $('view').querySelector('[data-q="' + id + '"]'); inp.value = Math.max(0, (+inp.value || 0) + (m ? -1 : 1)); }
-      if (a) { var id2 = a.getAttribute('data-addamt'), amt = $('view').querySelector('[data-a="' + id2 + '"]').value; call('incSubmit', { date: st.incDate, itemId: id2, qty: 1, amount: amt, note: $('incNote').value, cust: custOf(id2) }, function () { toast('Added'); loadMine(); }); }
+      if (m || p) { var id = (m || p).getAttribute(m ? 'data-m' : 'data-p'), inp = $('view').querySelector('[data-q="' + id + '"]'); inp.value = Math.min(100, Math.max(1, (+inp.value || 0) + (m ? -1 : 1))); return; }
+      if (ad) {
+        var id1 = ad.getAttribute('data-add'), q1 = $('view').querySelector('[data-q="' + id1 + '"]'), n = Math.floor(+q1.value || 0);
+        if (!(n >= 1) || n > 100) { clearLd(); toast('Add between 1 and 100 at a time.'); return; }
+        call('incSubmit', { date: st.incDate, itemId: id1, qty: n, mode: 'add', note: $('incNote').value, cust: custOf(id1) }, function (r) {
+          st.icd.items = st.icd.items || {}; var x = st.icd.items[id1] = st.icd.items[id1] || { qty: 0, amount: 0, status: 'Pending', saved: '' };
+          x.qty = r.qty || (x.qty + n); x.id = r.id; q1.value = 1; paint(); toast('Added ' + n + '. Today: ' + x.qty); loadMine();
+        });
+        return;
+      }
+      if (a) { var id2 = a.getAttribute('data-addamt'), amt2 = $('view').querySelector('[data-a="' + id2 + '"]').value; call('incSubmit', { date: st.incDate, itemId: id2, qty: 1, amount: amt2, note: $('incNote').value, cust: custOf(id2) }, function () { toast('Added'); $('view').querySelector('[data-a="' + id2 + '"]').value = ''; loadDay(); loadMine(); }); return; }
       if (del) {
         var key = del.getAttribute('data-del');
         if (st.delArm !== key) { st.delArm = key; del.classList.add('arm'); del.innerHTML = ic('trash') + ' Tap again to delete'; return; }
         st.delArm = null; call('incDelete', { id: key }, function () { toast('Entry deleted'); renderInc(); });
       }
     };
-    $('incGo').onclick = function () {
-      var rows = [].slice.call($('view').querySelectorAll('[data-q]')).map(function (i) { return { id: i.getAttribute('data-q'), q: +i.value || 0 }; }).filter(function (x) { return x.q > 0; });
-      if (!rows.length) { toast('Enter at least one count.'); return; }
-      var left = rows.length;
-      rows.forEach(function (r) {
-        call('incSubmit', { date: st.incDate, itemId: r.id, qty: r.q, note: $('incNote').value, cust: custOf(r.id) }, function () { if (--left === 0) { toast('Saved'); renderInc(); } }, true);
-      });
+    if ($('incDayGo')) $('incDayGo').onclick = function () {
+      clearLd();
+      if (!st.icd.items) { toast('Loading your counts. Try again in a moment.'); return; }
+      var d = st.icd.items, open = cnt.filter(function (it) { var x = d[it.id]; return !(x && x.status && x.status !== 'Pending'); });
+      if (!open.length) { toast('Your manager has already approved these counts.'); return; }
+      sheetOpen('<h3 style="margin:4px 0 2px">Day\'s total · ' + esc(dlabel(st.incDate)) + '</h3><p class="small" style="margin:0 0 10px">Check each count and change it if needed.</p>' +
+        open.map(function (it) { var x = d[it.id]; return '<div class="kv" style="align-items:center"><span>' + esc(it.label) + '</span><input type="number" inputmode="numeric" min="0" max="500" data-fin="' + it.id + '" value="' + (x ? x.qty : 0) + '" style="width:84px;margin:0;text-align:center"></div>'; }).join('') +
+        '<button class="btn" id="icdSave">Save day\'s total</button><button class="btn sec" id="icdX">Close</button>');
+      $('icdX').onclick = sheetClose;
+      $('icdSave').onclick = function () {
+        var jobs = [], bad = '';
+        $('sheet').querySelectorAll('[data-fin]').forEach(function (i) {
+          var id = i.getAttribute('data-fin'), v = Math.floor(+i.value), x = d[id];
+          if (i.value === '' || !(v >= 0) || v > 500) { bad = 'Enter a count between 0 and 500.'; return; }
+          if (v > 0) jobs.push(['incSubmit', { date: st.incDate, itemId: id, qty: v, mode: 'final', note: $('incNote').value }]);
+          else if (x && x.id && x.qty > 0) jobs.push(['incDelete', { id: x.id }]);
+        });
+        if (bad) { clearLd(); toast(bad); return; }
+        if (!jobs.length) { clearLd(); toast('Enter at least one count.'); return; }
+        busy(true, 'Saving the day\'s total…');
+        var left = jobs.length, fail = '';
+        jobs.forEach(function (j) {
+          google.script.run.withSuccessHandler(function (r) {
+            if (!r || !r.ok) fail = (r && r.error) || 'Something went wrong';
+            if (--left) return; busy(false);
+            if (fail) { toast(fail); loadDay(); return; }
+            sheetClose(); toast('Day\'s total saved'); loadDay(); loadMine();
+          }).withFailureHandler(function () { fail = 'No connection. Check internet and try again.'; if (--left) return; busy(false); toast(fail); }).api(Object.assign({ action: j[0], token: token }, j[1]));
+        });
+      };
     };
     loadMine();
   }
   function loadMine() {
     call('incMine', {}, function (r) {
       if (!$('incMine')) return;
-      r.entries.forEach(function (x) { if (x.date === st.incDate && x.status !== 'Rejected') { var inp = $('view').querySelector('[data-q="' + x.itemId + '"]'); if (inp && !+inp.value) inp.value = x.qty; } });
       var h = '';
       if (r.estimate && r.estimate.length) r.estimate.forEach(function (e) {
         h += '<div class="card"><div class="row"><b>' + esc(e.role) + ' – estimate</b><b>₹' + fmt(e.total) + '</b></div><div class="small">' + esc(e.gate) + '</div>' + (e.lines.length ? '<div class="small">' + e.lines.map(esc).join(' · ') + '</div>' : '') +
@@ -2552,17 +2620,20 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   }
   function pickChips(id, items, sel) { return '<div class="chips" id="' + id + '">' + items.map(function (i) { return '<button type="button" class="chip' + (sel.indexOf(i) >= 0 ? ' on' : '') + '" data-v="' + esc(i) + '">' + esc(i) + '</button>'; }).join('') + '</div>'; }
   function quick(target, days, labels) { return '<div class="chips" style="margin-top:8px">' + days.map(function (d, i) { return '<button type="button" class="chip" data-q="' + target + '|' + d + '">' + labels[i] + '</button>'; }).join('') + '</div>'; }
+  var BREEDS={Dog:["Indie / Mixed", "Labrador Retriever", "Golden Retriever", "German Shepherd", "Beagle", "Shih Tzu", "Pug", "Lhasa Apso", "Pomeranian", "Rottweiler", "Doberman", "Siberian Husky", "Cocker Spaniel", "Dachshund", "Boxer", "Great Dane", "Saint Bernard", "Maltese", "Toy Poodle", "Standard Poodle", "French Bulldog", "English Bulldog", "Chihuahua", "Yorkshire Terrier", "Labradoodle", "Cavalier King Charles Spaniel", "Border Collie", "Dalmatian", "Indian Spitz", "Rajapalayam", "Mudhol Hound", "Chippiparai", "Kombai", "Himalayan Sheepdog", "Akita", "Shiba Inu", "Samoyed", "Belgian Malinois", "Bullmastiff", "Pit Bull", "American Bully", "Bichon Frise", "Jack Russell Terrier", "Pekingese", "Chow Chow", "Alaskan Malamute", "Welsh Corgi", "Basset Hound", "Weimaraner", "Other"],Cat:["Indie / Mixed", "Persian", "Himalayan", "Siamese", "Maine Coon", "British Shorthair", "Ragdoll", "Bengal", "Exotic Shorthair", "Scottish Fold", "Sphynx", "Russian Blue", "American Shorthair", "Abyssinian", "Birman", "Bombay", "Other"]};
+  /* breed: type to search the list, or type any breed; Other opens a box for the breed name */
+  function breedField(sp, val, id) { var list = BREEDS[sp]; if (!list) return '<label>Breed / kind <span class="small">(optional)</span></label><input id="' + id + '" maxlength="40" value="' + esc(val || '') + '">'; return '<label>Breed</label><input id="' + id + '" list="' + id + 'L" maxlength="40" autocomplete="off" placeholder="Search or type the breed" value="' + esc(val || '') + '"><datalist id="' + id + 'L">' + list.map(function (b) { return '<option value="' + esc(b) + '">'; }).join('') + '</datalist>'; }
   function clinicNew() {
     var v = st.visit = st.visit || { date: ymd(new Date()), species: '', type: '', vaccines: [], procedures: [] };
     $('cBody').innerHTML = '<div class="card"><div class="g2"><div><label>Date</label><input type="date" id="cvD" max="' + ymd(new Date()) + '" value="' + v.date + '"></div><div><label>Recorded as</label><input value="' + esc(B.me.roles.indexOf('Vet') >= 0 ? 'Vet' : 'Paravet') + ' – ' + esc(B.me.name) + '" disabled></div></div></div>' +
       '<div class="card"><h2 style="margin-top:0">Customer and pet</h2><label>Customer name</label><input id="cvC" value="' + esc(v.customer || '') + '"><label>Mobile number</label><input id="cvP" type="tel" inputmode="tel" placeholder="10 digits" value="' + esc(v.phone || '') + '">' +
-      '<div class="g2"><div><label>Pet name</label><input id="cvPet" value="' + esc(v.pet || '') + '"></div><div><label>Species</label><div class="seg" id="cvS">' + ['Dog', 'Cat', 'Other'].map(function (s) { return '<button type="button" data-s="' + s + '" class="' + (v.species === s ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div></div></div></div>' +
+      '<div class="g2"><div><label>Pet name</label><input id="cvPet" value="' + esc(v.pet || '') + '"></div><div><label>Species</label><div class="seg" id="cvS">' + ['Dog', 'Cat', 'Other'].map(function (s) { return '<button type="button" data-s="' + s + '" class="' + (v.species === s ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div></div></div>' + (v.species ? breedField(v.species, v.breed, 'cvB') : '') + '</div>' +
       '<div class="card"><h2 style="margin-top:0">Service</h2><div class="seg" id="cvT">' + ['Vaccination', 'Procedure'].map(function (s) { return '<button type="button" data-t="' + s + '" class="' + (v.type === s ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>' +
       (v.type === 'Vaccination' ? '<label>Vaccine(s) given</label>' + pickChips('cvV', B.vaccines, v.vaccines) + '<label>Next vaccine due</label><input type="date" id="cvVD" value="' + esc(v.vaxDue || '') + '">' + quick('cvVD', [21, 28, 365], ['3 weeks', '4 weeks', '1 year']) : '') +
       (v.type === 'Procedure' ? '<label>Procedure(s)</label>' + pickChips('cvPr', B.procedures, v.procedures) + '<label>Diagnosis / notes</label><textarea id="cvN">' + esc(v.notes || '') + '</textarea><label>Medicines given or prescribed</label><textarea id="cvM" style="min-height:60px">' + esc(v.medicines || '') + '</textarea>' : '') + '</div>' +
       '<div class="card"><div class="g2"><div><label>Amount charged (₹)</label><input id="cvA" type="text" inputmode="decimal" value="' + esc(v.amount || '') + '"></div><div><label>Follow-up date</label><input type="date" id="cvF" value="' + esc(v.followup || '') + '"></div></div>' + quick('cvF', [2, 3, 7, 14], ['2 days', '3 days', '1 week', '2 weeks']) + '</div>' +
       '<button class="btn" id="cvGo">Save visit</button>';
-    var keep = function () { v.date = $('cvD').value; v.customer = $('cvC').value; v.phone = $('cvP').value; v.pet = $('cvPet').value; v.amount = $('cvA').value; v.followup = $('cvF').value; if ($('cvVD')) v.vaxDue = $('cvVD').value; if ($('cvN')) { v.notes = $('cvN').value; v.medicines = $('cvM').value; } };
+    var keep = function () { v.date = $('cvD').value; v.customer = $('cvC').value; v.phone = $('cvP').value; v.pet = $('cvPet').value; if ($('cvB')) v.breed = $('cvB').value; v.amount = $('cvA').value; v.followup = $('cvF').value; if ($('cvVD')) v.vaxDue = $('cvVD').value; if ($('cvN')) { v.notes = $('cvN').value; v.medicines = $('cvM').value; } };
     $('cvS').onclick = function (e) { var b = e.target.closest('[data-s]'); if (b) { keep(); v.species = b.getAttribute('data-s'); clinicNew(); } };
     $('cvT').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) { keep(); v.type = b.getAttribute('data-t'); clinicNew(); } };
     var tog = function (id, arr) { if (!$(id)) return; $(id).onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b) return; var x = b.getAttribute('data-v'), k = arr.indexOf(x); if (k < 0) arr.push(x); else arr.splice(k, 1); b.classList.toggle('on'); }; };
@@ -2570,13 +2641,13 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     $('cBody').onclick = function (e) { var q = e.target.closest('[data-q]'); if (!q) return; var p = q.getAttribute('data-q').split('|'); $(p[0]).value = addDays(ymd(new Date()), +p[1]); };
     $('cvGo').onclick = function () {
       keep();
-      if (!v.customer.trim()) { toast('Enter the customer name.'); return; } if (!v.pet.trim()) { toast('Enter the pet name.'); return; } if (!v.species) { toast('Select the species.'); return; } if (!v.type) { toast('Select Vaccination or Procedure.'); return; }
-      call('clinicVisit', { date: v.date, customer: v.customer, phone: v.phone, pet: v.pet, species: v.species, type: v.type, vaccines: v.vaccines, procedures: v.procedures, vaxDue: v.vaxDue, notes: v.notes, medicines: v.medicines, amount: v.amount, followup: v.followup }, function (r) {
+      if (!v.customer.trim()) { toast('Enter the customer name.'); return; } if (!v.pet.trim()) { toast('Enter the pet name.'); return; } if (!v.species) { toast('Select the species.'); return; } if (BREEDS[v.species] && !(v.breed || '').trim()) { toast('Enter the breed.'); return; } if ((v.breed || '').trim() === 'Other') { toast('Type the breed name in place of Other.'); return; } if (!v.type) { toast('Select Vaccination or Procedure.'); return; }
+      call('clinicVisit', { date: v.date, customer: v.customer, phone: v.phone, pet: v.pet, species: v.species, breed: (v.breed || '').trim(), type: v.type, vaccines: v.vaccines, procedures: v.procedures, vaxDue: v.vaxDue, notes: v.notes, medicines: v.medicines, amount: v.amount, followup: v.followup }, function (r) {
         toast('Visit saved – ' + r.id); st.visit = null; st.ctab = 'today'; renderClinic(); });
     };
   }
   function visitCard(x, showBy) {
-    return '<div class="item"><div class="row"><div><b>' + esc(x.pet) + '</b> <span class="small">(' + esc(x.species) + ') · ' + esc(x.customer) + '</span></div><span class="tag t-mut">' + esc(x.type) + '</span></div>' +
+    return '<div class="item"><div class="row"><div><b>' + esc(x.pet) + '</b> <span class="small">(' + esc(x.species) + (x.breed ? ' · ' + esc(x.breed) : '') + ') · ' + esc(x.customer) + '</span></div><span class="tag t-mut">' + esc(x.type) + '</span></div>' +
       '<div class="small">' + esc(dt(x.date)) + ' · ' + esc(x.vaccines || x.procedures) + (x.amount ? ' · ₹' + fmt(x.amount) : '') + (showBy ? ' · ' + esc(x.by) : '') + '</div>' + (x.notes ? '<div class="small">' + esc(x.notes) + '</div>' : '') +
       (x.followup ? '<div class="small">Follow-up: ' + esc(dt(x.followup)) + (x.done ? ' (done)' : '') + '</div>' : '') + '</div>';
   }
