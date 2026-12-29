@@ -622,6 +622,9 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Confirm check out": "चेक आउट पक्का करें",
 "Check in and out with a selfie as many times as you need. Leave and corrections go to HR.": "सेल्फ़ी के साथ जितनी बार चाहें चेक इन और चेक आउट करें। छुट्टी और सुधार एचआर के पास जाते हैं।",
 "Which store are you at?": "आप किस स्टोर पर हैं?",
+"The app picks the store you are standing at.": "आप जिस स्टोर पर खड़े हैं, ऐप वही स्टोर चुन लेता है।",
+"You can work at any store": "आप किसी भी स्टोर पर काम कर सकते हैं",
+"Check in at the store you are at. Its store tools then open here.": "जिस स्टोर पर आप हैं, वहाँ चेक-इन करें। फिर उस स्टोर के टूल यहाँ खुल जाएँगे।",
 "Read-only calendar": "सिर्फ़ देखने वाला कैलेंडर",
 "Tap a date to see details or send a request to HR.": "विवरण देखने या एचआर को रिक्वेस्ट भेजने के लिए तारीख पर टैप करें।",
 "My requests to HR": "एचआर को मेरी रिक्वेस्ट",
@@ -1390,8 +1393,11 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       h += '<h2>' + s[0] + '</h2><div class="list">' + rows.map(function (k) { var x = defs[k]; return '<div class="li" data-go="' + x[0] + '"><div class="ic ' + COL[k] + '">' + ic(x[1]) + '</div><div class="tx"><b>' + esc(x[2]) + '</b><span>' + esc(x[3] || '') + '</span></div><span class="go">' + ic('chev') + '</span></div>'; }).join('') + '</div>';
     });
     view(h);
+    if (B.floating && !B.store) { var hero0 = document.querySelector('#view .hero'); if (hero0) hero0.insertAdjacentHTML('afterend', '<button class="card" data-go="attend" style="width:100%;text-align:left;border-left:4px solid #2563eb"><b>You can work at any store</b><div class="small">Check in at the store you are at. Its store tools then open here.</div></button>'); }
     gapHomeCard();
   }
+  /* floating staff: after a check-in, load the store they checked in at */
+  function floatReload() { st.store = ''; call('me', {}, function (r) { B = r; try { mem('boot', JSON.stringify(r)); } catch (e) {} setAvatar(); buildNav(); if (page === 'home') go('home'); }, true); }
   /* store report gaps: a card at the top of Home while something waits */
   function gapHomeCard() {
     var me = B.me, put = function (html) { var hero = document.querySelector('#view .hero'); if (page === 'home' && hero) hero.insertAdjacentHTML('afterend', html); };
@@ -1628,7 +1634,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
         '</div>';
       if (a.open) h += '<div class="row" style="gap:8px;margin-top:10px"><button class="btn sm sec" id="atMove" data-m="in" style="margin:0">Move to another store</button></div>';
       if ((a.sessions || []).length) h += '<div style="margin-top:8px">' + a.sessions.map(function (x) { return '<div class="kv"><span>' + esc(x.storeName) + '</span><span>' + esc(x.in) + ' – ' + (x.open ? 'on duty' : esc(x.out)) + '</span></div>'; }).join('') + '</div>';
-      h += '<div id="atBox" class="' + (st.attOpen ? '' : 'hide') + '"><div style="margin-top:12px">' + (type === 'in' ? '<label>' + (a.open ? 'Which store are you moving to?' : 'Which store are you at?') + '</label><div class="chips" id="atSt">' + (B.stores || []).filter(function (x) { return !(a.open && open && x.code === open.store); }).map(function (x) { return '<button class="chip' + (st.attStore === x.code ? ' on' : '') + '" data-st="' + esc(x.code) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : '<p class="hint">Checking out of ' + esc(open ? open.storeName : '') + '.</p>') + '</div>' +
+      h += '<div id="atBox" class="' + (st.attOpen ? '' : 'hide') + '"><div style="margin-top:12px">' + (type === 'in' ? '<label>' + (a.open ? 'Which store are you moving to?' : 'Which store are you at?') + '</label>' + (B.floating ? '<p class="small" style="margin:0 0 6px">The app picks the store you are standing at.</p>' : '') + '<div class="chips" id="atSt">' + (B.stores || []).filter(function (x) { return !(a.open && open && x.code === open.store); }).map(function (x) { return '<button class="chip' + (st.attStore === x.code ? ' on' : '') + '" data-st="' + esc(x.code) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : '<p class="hint">Checking out of ' + esc(open ? open.storeName : '') + '.</p>') + '</div>' +
         '<div class="card" id="atLoc" style="margin:10px 0;padding:10px 12px"><span class="small">' + ic('pin') + ' Getting your live location…</span></div><div id="atFence"></div>' +
         '<label>Selfie</label>' + camBox('att', 'Take selfie', 'ph_att', true) + '<button class="btn" id="atGo">Confirm ' + (a.open && type === 'in' ? 'move' : 'check ' + type) + '</button></div></div></div>';
     }
@@ -1671,7 +1677,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
         busy(true, 'Taking your live location…');
         getGeo(function (g) {
           busy(false); var ph = strip(st.ph_att); ph.geo = g;
-          call('attendance', { type: type, store: st.attStore, photo: ph }, function (r) { st.ph_att = null; st.attMode = null; st.attOpen = 0; B.attendance = r.attendance; toast((r.moved ? 'Moved to ' + storeName(st.attStore) : 'Checked ' + r.type) + ' at ' + r.time); renderAttend(); });
+          call('attendance', { type: type, store: st.attStore, photo: ph }, function (r) { st.ph_att = null; st.attMode = null; st.attOpen = 0; B.attendance = r.attendance; var sc = r.store || st.attStore; toast((r.moved ? 'Moved to ' + storeName(sc) : 'Checked ' + r.type + (B.floating && r.type === 'in' ? ' at ' + storeName(sc) + ',' : '')) + ' at ' + r.time); renderAttend(); if (B.floating) floatReload(); });
         }, function (m) { busy(false); clearLd(); toast(m); }, true);
       };
       loadReqs();
