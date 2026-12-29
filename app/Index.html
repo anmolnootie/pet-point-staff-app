@@ -870,6 +870,30 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Cash & bank": "कैश और बैंक",
 "Store cash": "स्टोर कैश",
 "HQ check": "एचक्यू जाँच",
+"Report gaps": "रिपोर्ट में अंतर",
+"Days where your daily report and the register do not match": "जिन दिनों आपकी डेली रिपोर्ट और रजिस्टर मेल नहीं खाते",
+"Why is it different?": "अंतर क्यों है?",
+"What happened": "क्या हुआ",
+"Send reason": "कारण भेजें",
+"Late bill": "बिल देर से बना",
+"Cash and card swap": "कैश और कार्ड की अदला-बदली",
+"Return": "रिटर्न",
+"Entry mistake": "एंट्री में गलती",
+"Waiting for store": "स्टोर के जवाब का इंतज़ार",
+"Sent back": "वापस भेजा गया",
+"Unexplained": "कारण नहीं दिया",
+"To review": "जाँच बाकी",
+"Accepted": "मंज़ूर",
+"Register": "रजिस्टर",
+"Your report": "आपकी रिपोर्ट",
+"Gap": "अंतर",
+"Sales": "सेल",
+"Online": "ऑनलाइन",
+"No gaps to explain. Your reports match the register.": "बताने के लिए कोई अंतर नहीं। आपकी रिपोर्ट रजिस्टर से मेल खाती है।",
+"Last 30 days": "पिछले 30 दिन",
+"Reason sent to head office": "कारण हेड ऑफिस को भेज दिया",
+"Choose a reason.": "कोई कारण चुनें।",
+"Report gaps: give a reason": "रिपोर्ट में अंतर: कारण बताएँ",
 "Your reports checked against the ERP register": "आपकी रिपोर्ट का ERP रजिस्टर से मिलान",
 "Store reports vs ERP register, mismatches": "स्टोर रिपोर्ट बनाम ERP रजिस्टर, अंतर",
 "Store expenses": "स्टोर खर्च",
@@ -1231,7 +1255,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     }
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-sb]'); if (!b) return; st.store = b.getAttribute('data-sb'); go(page); });
-  var STOREACT = { drr: 1, expense: 1, expenseMine: 1, cashPrep: 1, cashSave: 1, cashMine: 1, issue: 1, issueMine: 1, demand: 1, demandMine: 1, rcvList: 1, rcvOpen: 1, rcvProducts: 1, rcvSave: 1, supply: 1, supplyMine: 1, reviewMine: 1, photos: 1, checklist: 1, review: 1, clinicVisit: 1, clinicToday: 1, clinicFollowups: 1, clinicDone: 1, clinicCustomers: 1, clinicVax: 1 };
+  var STOREACT = { gapMine: 1, drr: 1, expense: 1, expenseMine: 1, cashPrep: 1, cashSave: 1, cashMine: 1, issue: 1, issueMine: 1, demand: 1, demandMine: 1, rcvList: 1, rcvOpen: 1, rcvProducts: 1, rcvSave: 1, supply: 1, supplyMine: 1, reviewMine: 1, photos: 1, checklist: 1, review: 1, clinicVisit: 1, clinicToday: 1, clinicFollowups: 1, clinicDone: 1, clinicCustomers: 1, clinicVax: 1 };
 
   function call(action, payload, ok, quiet) {
     if (!quiet) { if (inflight[action]) { toast('Still working on your last tap. Please wait.'); return; } inflight[action] = 1; }
@@ -1279,7 +1303,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   }
 
   /* ───── navigation ───── */
-  var TITLES = { hqcheck: 'HQ check', home: 'Pet Point', attend: 'Attendance', photos: 'Daily store photos', inc: 'My incentive', approve: 'Approvals', review: 'Google reviews', demand: 'Stock demand', receive: 'Receive stock', supply: 'Store supplies', reimb: 'Reimbursement', help: 'Help desk', cash: 'Cash & bank', issue: 'Store issue', check: 'Daily checklist', drr: 'Daily report', payout: 'Payout', account: 'My account', clinic: 'Clinic desk', dash: 'Dashboard', leave: 'Leave', incplan: 'Incentive structure', ann: 'Announcements' };
+  var TITLES = { gaps: 'Report gaps', hqcheck: 'HQ check', home: 'Pet Point', attend: 'Attendance', photos: 'Daily store photos', inc: 'My incentive', approve: 'Approvals', review: 'Google reviews', demand: 'Stock demand', receive: 'Receive stock', supply: 'Store supplies', reimb: 'Reimbursement', help: 'Help desk', cash: 'Cash & bank', issue: 'Store issue', check: 'Daily checklist', drr: 'Daily report', payout: 'Payout', account: 'My account', clinic: 'Clinic desk', dash: 'Dashboard', leave: 'Leave', incplan: 'Incentive structure', ann: 'Announcements' };
   /* five-slot footer: Home · tab · CENTRE · tab · Account. Attendance sits in the centre for everyone who has it. */
   var NAVSPEC = function () {
     var c = [];
@@ -1311,7 +1335,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     $('bk').classList.toggle('hide', p === 'home'); $('lg').classList.toggle('hide', p !== 'home');
     document.querySelectorAll('#navIn button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-nv') === navOf(p)); });
     window.scrollTo(0, 0);
-    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, receive: renderReceive, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan, storeloc: renderStoreLoc, ann: renderAnn })[p]();
+    ({ home: renderHome, attend: renderAttend, photos: renderPhotos, inc: renderInc, approve: renderApprove, review: renderReview, demand: renderDemand, receive: renderReceive, supply: renderSupply, reimb: renderReimb, help: renderHelp, cash: renderCash, hqcheck: renderHqCheck, gaps: renderGaps, issue: renderIssue, check: renderCheck, drr: renderDrr, payout: renderPayout, account: renderAccount, clinic: renderClinic, dash: renderDash, leave: renderLeave, incplan: renderIncPlan, storeloc: renderStoreLoc, ann: renderAnn })[p]();
   }
   $('bk').innerHTML = ic('back');
   $('bk').onclick = function () { if (st.force) return; go('home'); };
@@ -1364,6 +1388,22 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       h += '<h2>' + s[0] + '</h2><div class="list">' + rows.map(function (k) { var x = defs[k]; return '<div class="li" data-go="' + x[0] + '"><div class="ic ' + COL[k] + '">' + ic(x[1]) + '</div><div class="tx"><b>' + esc(x[2]) + '</b><span>' + esc(x[3] || '') + '</span></div><span class="go">' + ic('chev') + '</span></div>'; }).join('') + '</div>';
     });
     view(h);
+    gapHomeCard();
+  }
+  /* store report gaps: a card at the top of Home while something waits */
+  function gapHomeCard() {
+    var me = B.me, put = function (html) { var hero = document.querySelector('#view .hero'); if (page === 'home' && hero) hero.insertAdjacentHTML('afterend', html); };
+    if (me.ho) {
+      call('gapList', {}, function (r) {
+        var n = r.rows.filter(function (x) { return x.status === 'To review'; }).length;
+        if (n) put('<button class="card" data-go="gaps" style="width:100%;text-align:left;border-left:4px solid #d7261e"><b>' + n + ' report gap' + (n > 1 ? 's' : '') + ' to review</b><div class="small">Stores gave a reason. Accept it or send it back.</div></button>');
+      }, true);
+    } else if (role('Manager') && B.store) {
+      call('gapMine', {}, function (r) {
+        var n = r.open.filter(function (x) { return x.status !== 'To review'; }).length;
+        if (n) put('<button class="card" data-go="gaps" style="width:100%;text-align:left;border-left:4px solid #d7261e"><b>' + n + ' report gap' + (n > 1 ? 's' : '') + ' to explain</b><div class="small">Your daily report and the register do not match. Give a reason within ' + r.hours + ' hours.</div></button>');
+      }, true);
+    }
   }
 
   /* ───── photo helpers ───── */
@@ -2171,7 +2211,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   /* ───── HQ check: store reports vs the ERP register (from the DRR System sheet) ───── */
   function renderHqCheck() {
     st.hqd = st.hqd || 10;
-    view('<h1>HQ check</h1><p class="sub">' + (B.me.ho ? 'Store reports compared with the ERP register' : 'Your daily reports compared with the ERP register') + '</p><div class="chips" id="hqD">' + [7, 10, 30].map(function (n) { return '<button class="chip' + (n === st.hqd ? ' on' : '') + '" data-d="' + n + '">Last ' + n + ' days</button>'; }).join('') + '</div><div id="hqBody"><div class="card hint">Loading…</div></div>');
+    view('<h1>HQ check</h1><p class="sub">' + (B.me.ho ? 'Store reports compared with the ERP register' : 'Your daily reports compared with the ERP register') + '</p><div class="chips" id="hqD">' + [7, 10, 30].map(function (n) { return '<button class="chip' + (n === st.hqd ? ' on' : '') + '" data-d="' + n + '">Last ' + n + ' days</button>'; }).join('') + '</div>' + (B.me.ho || role('Manager') ? '<button class="btn sec" data-go="gaps" style="margin:10px 0 0">' + (B.me.ho ? 'Report gaps: reasons and decisions' : 'Report gaps: give a reason') + '</button>' : '') + '<div id="hqBody"><div class="card hint">Loading…</div></div>');
     $('hqD').onclick = function (e) { var b = e.target.closest('[data-d]'); if (!b) return; st.hqd = +b.getAttribute('data-d'); renderHqCheck(); };
     call('drrCheck', { days: st.hqd }, function (r) {
       if (!$('hqBody')) return;
@@ -2187,6 +2227,83 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
         var row = function (l, a, c) { return '<div class="kv"><span>' + l + '</span><span>Register ' + rupee(a) + ' · Store ' + (c === '' ? '<i>blank</i>' : rupee(c)) + '</span></div>'; };
         sheetOpen('<h2 style="margin-top:0">' + esc(x.store) + ' · ' + esc(dt(x.date)) + '</h2>' + row('Total sale', x.hqSales, x.storeSales) + row('Cash', x.hqCash, x.storeCash) + row('Online', x.hqOnline, x.storeOnline) +
           '<div class="kv"><span>Bills</span><span>Register ' + x.hqBills + ' · Store ' + (x.storeBills === '' ? '<i>blank</i>' : x.storeBills) + '</span></div><ul style="padding-left:18px;white-space:normal">' + (x.issues || '').split(' | ').map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="hint">The register is the truth. If your report was wrong, tell head office what the right figure is.</p>');
+      };
+    });
+  }
+
+  /* ───── report gaps: store explains, head office decides ───── */
+  var GAP_TAG = { 'Waiting for store': 't-warn', 'Sent back': 't-bad', 'Unexplained': 't-bad', 'To review': 't-warn', 'Accepted': 't-ok', 'Closed (now matches)': 't-ok' };
+  function gapDue(x) {
+    if (!x.due || ['Waiting for store', 'Sent back'].indexOf(x.status) < 0) return '';
+    var h = Math.round((new Date(x.due).getTime() - Date.now()) / 36e5);
+    return h > 0 ? 'Due in ' + h + ' h' : 'Due now';
+  }
+  function gapNum(v) { return v === '' || v == null ? '<i>blank</i>' : esc(Math.round(Number(v)).toLocaleString('en-IN')); }
+  function gapFig(x, mine) {
+    var row = function (l, a, b, g) { var bad = b === '' || Math.abs(Number(g) || 0) > (Number(x.limit) || 0); return '<tr><td>' + l + '</td><td style="text-align:right">' + gapNum(a) + '</td><td style="text-align:right">' + gapNum(b) + '</td><td style="text-align:right' + (bad ? ';color:#d7261e;font-weight:600' : '') + '">' + (b === '' ? '–' : esc((g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(Math.round(g)).toLocaleString('en-IN'))) + '</td></tr>'; };
+    return '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="small"><td></td><td style="text-align:right">Register</td><td style="text-align:right">' + (mine ? 'Your report' : 'Store report') + '</td><td style="text-align:right">Gap</td></tr>' +
+      row('Sales', x.hqSales, x.storeSales, x.salesGap) + row('Cash', x.hqCash, x.storeCash, x.cashGap) + row('Online', x.hqOnline, x.storeOnline, x.onlineGap) + '</table>';
+  }
+  function gapCard(x, i, mine) {
+    var due = gapDue(x);
+    return '<div class="card" data-gp="' + i + '" style="cursor:pointer"><div class="row"><b>' + (mine ? '' : esc(x.store) + ' · ') + esc(dt(x.date)) + '</b><span class="tag ' + (GAP_TAG[x.status] || 't-mut') + '">' + esc(x.status) + '</span></div>' +
+      '<div class="small" style="white-space:normal">' + esc(x.detail) + (due ? ' · ' + due : '') + (x.late && x.status !== 'Unexplained' ? ' · reason came late' : '') + '</div>' +
+      (x.reason ? '<div class="small" style="white-space:normal;margin-top:4px"><b>' + esc(x.reason) + '</b>' + (x.note ? ': ' + esc(x.note) : '') + '</div>' : '') +
+      (x.decisionNote ? '<div class="small" style="white-space:normal;margin-top:4px">HQ: ' + esc(x.decisionNote) + '</div>' : '') + '</div>';
+  }
+  function renderGaps() { if (B.me.ho) gapHo(); else gapStore(); }
+  function gapStore() {
+    view('<h1>Report gaps</h1><p class="sub">Days where your daily report and the register do not match</p><div id="gpBody"><div class="card hint">Loading…</div></div>');
+    call('gapMine', {}, function (r) {
+      if (!$('gpBody')) return;
+      var h = '<p class="small">The register is the truth. A gap up to ₹' + esc(r.limitRs) + ' or ' + esc(r.limitPct) + '% of the day’s sales counts as a match. Give a reason within ' + esc(r.hours) + ' hours.</p>';
+      h += r.open.length ? r.open.map(function (x, i) { return gapCard(x, i, true); }).join('') : '<div class="card hint">No gaps to explain. Your reports match the register.</div>';
+      if (r.done.length) h += '<h2>Last 30 days</h2>' + r.done.map(function (x, i) { return gapCard(x, 'd' + i, true); }).join('');
+      $('gpBody').innerHTML = h;
+      $('gpBody').onclick = function (e) {
+        var c = e.target.closest('[data-gp]'); if (!c) return;
+        var k = c.getAttribute('data-gp'), x = k.charAt(0) === 'd' ? r.done[+k.slice(1)] : r.open[+k];
+        var ask = ['Waiting for store', 'Sent back', 'Unexplained'].indexOf(x.status) >= 0, pick = '';
+        sheetOpen('<h2 style="margin-top:0">' + esc(x.store) + ' · ' + esc(dt(x.date)) + '</h2>' + gapFig(x, true) +
+          (x.decisionNote ? '<p class="small" style="white-space:normal">HQ: ' + esc(x.decisionNote) + '</p>' : '') +
+          (ask ? '<label>Why is it different?</label><div class="chips" id="gpR">' + r.reasons.map(function (t) { return '<button class="chip" data-r="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div><label>What happened</label><textarea id="gpN" maxlength="300" placeholder="e.g. two bills paid by card were typed as cash"></textarea><button class="btn" id="gpGo">Send reason</button>'
+            : '<p class="hint">' + (x.status === 'To review' ? 'Reason sent: ' + esc(x.reason) + '. Head office will check it.' : esc(x.status)) + '</p>') + '<button class="btn ghost" id="gpX">Close</button>');
+        $('gpX').onclick = sheetClose;
+        if (!ask) return;
+        $('gpR').onclick = function (ev) { var b = ev.target.closest('[data-r]'); if (!b) return; pick = b.getAttribute('data-r'); $('gpR').querySelectorAll('.chip').forEach(function (q) { q.classList.toggle('on', q === b); }); };
+        $('gpGo').onclick = function () {
+          if (!pick) { clearLd(); toast('Choose a reason.'); return; }
+          call('gapReason', { id: x.id, reason: pick, note: $('gpN').value.trim() }, function () { sheetClose(); toast('Reason sent to head office'); gapStore(); });
+        };
+      };
+    });
+  }
+  function gapHo() {
+    st.gpTab = st.gpTab || 'To review';
+    var TABS = ['To review', 'Waiting for store', 'Unexplained', 'Closed'];
+    view('<h1>Report gaps</h1><p class="sub">Store reports that do not match the register</p><div class="chips" id="gpT"></div><div id="gpBody"><div class="card hint">Loading…</div></div>');
+    call('gapList', {}, function (r) {
+      if (!$('gpBody')) return;
+      var inTab = function (x, t) { return t === 'Closed' ? ['Accepted', 'Closed (now matches)'].indexOf(x.status) >= 0 : t === 'Waiting for store' ? ['Waiting for store', 'Sent back'].indexOf(x.status) >= 0 : x.status === t; };
+      $('gpT').innerHTML = TABS.map(function (t) { var n = r.rows.filter(function (x) { return inTab(x, t); }).length; return '<button class="chip' + (t === st.gpTab ? ' on' : '') + '" data-t="' + esc(t) + '">' + esc(t) + (t !== 'Closed' ? ' ' + n : '') + '</button>'; }).join('');
+      $('gpT').onclick = function (e) { var b = e.target.closest('[data-t]'); if (!b) return; st.gpTab = b.getAttribute('data-t'); gapHo(); };
+      var list = r.rows.filter(function (x) { return inTab(x, st.gpTab); });
+      var h = '<p class="small">Match limit ₹' + esc(r.limitRs) + ' or ' + esc(r.limitPct) + '% of the day’s register sales. Stores get ' + esc(r.hours) + ' hours to give a reason. Checked from ' + esc(dt(r.start)) + '.</p>';
+      h += list.length ? list.map(function (x) { return gapCard(x, r.rows.indexOf(x), false); }).join('') : '<div class="card hint">Nothing here.</div>';
+      var mon = r.month.stores.filter(function (x) { return x.gaps; });
+      h += '<h2>This month by store</h2><div class="card">' + (mon.length ? '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="small"><td>Store</td><td style="text-align:right">Gaps</td><td style="text-align:right">Unexplained</td><td style="text-align:right">Accepted</td></tr>' + mon.map(function (x) { return '<tr><td>' + esc(x.store) + '</td><td style="text-align:right">' + x.gaps + '</td><td style="text-align:right' + (x.unexplained ? ';color:#d7261e;font-weight:600' : '') + '">' + x.unexplained + '</td><td style="text-align:right">' + x.accepted + '</td></tr>'; }).join('') + '</table>' : '<p class="hint" style="margin:0">No gaps this month.</p>') + '<p class="small" style="margin:6px 0 0">Unexplained means no reason within ' + esc(r.hours) + ' hours. These counts also show on Payout.</p></div>';
+      $('gpBody').innerHTML = h;
+      $('gpBody').onclick = function (e) {
+        var c = e.target.closest('[data-gp]'); if (!c) return; var x = r.rows[+c.getAttribute('data-gp')], rev = x.status === 'To review';
+        sheetOpen('<h2 style="margin-top:0">' + esc(x.store) + ' · ' + esc(dt(x.date)) + '</h2>' + gapFig(x, false) +
+          (x.reason ? '<p style="white-space:normal;margin:10px 0 0"><b>' + esc(x.reason) + '</b>' + (x.note ? ': ' + esc(x.note) : '') + '</p><p class="small">' + esc(x.reasonBy) + '</p>' : '<p class="hint">No reason yet. ' + esc(gapDue(x)) + '</p>') +
+          (x.decisionNote ? '<p class="small" style="white-space:normal">HQ: ' + esc(x.decisionNote) + (x.decidedBy ? ' (' + esc(x.decidedBy) + ')' : '') + '</p>' : '') +
+          (rev ? '<label>Note to the store (needed to send back)</label><textarea id="gpD" maxlength="300" placeholder="e.g. please check the card machine slips"></textarea><button class="btn" id="gpA">Accept</button><button class="btn sec" id="gpB">Send back</button>' : '') + '<button class="btn ghost" id="gpX">Close</button>');
+        $('gpX').onclick = sheetClose;
+        if (!rev) return;
+        var send = function (d) { call('gapDecide', { id: x.id, decision: d, note: $('gpD').value.trim() }, function () { sheetClose(); toast(d === 'accept' ? 'Accepted' : 'Sent back to the store'); gapHo(); }); };
+        $('gpA').onclick = function () { send('accept'); };
+        $('gpB').onclick = function () { if ($('gpD').value.trim().length < 5) { clearLd(); toast('Write what the store should check.'); return; } send('back'); };
       };
     });
   }
@@ -2500,6 +2617,11 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
         var tot = 0; r.rows.forEach(function (x) { tot += x.total; });
         $('poOut').innerHTML = '<div class="card"><div class="row"><b>' + r.rows.length + ' people</b><b>₹' + fmt(tot) + '</b></div></div>' + r.rows.map(function (x) {
           return '<div class="item"><div class="row"><div><b>' + esc(x.name) + '</b><div class="small">' + esc(x.role) + ' · ' + esc(x.store) + '</div></div><b>₹' + fmt(x.total) + '</b></div><div class="small">' + esc(x.gate) + '</div><div class="small">' + x.lines.map(esc).join(' · ') + '</div></div>'; }).join('');
+        call('gapMonth', { month: $('poM').value.trim() }, function (g) {
+          var rows = g.stores.filter(function (x) { return x.gaps; });
+          if (!$('poOut')) return;
+          $('poOut').insertAdjacentHTML('afterbegin', '<div class="card"><b>Report gaps in ' + esc(g.month) + '</b><div class="small" style="margin-bottom:6px">Days a store did not explain a gap within the time. For the incentive review.</div>' + (rows.length ? rows.map(function (x) { return '<div class="row small"><span>' + esc(x.store) + '</span><span>' + x.unexplained + ' unexplained · ' + x.gaps + ' gap' + (x.gaps > 1 ? 's' : '') + '</span></div>'; }).join('') : '<div class="small">No gaps this month.</div>') + '</div>');
+        }, true);
       });
     };
   }
