@@ -1280,7 +1280,8 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dt(iso) { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || ''; var p = iso.split('-'); return +p[2] + ' ' + MON[+p[1] - 1]; }
   function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString('en-IN'); }
-  function has(f) { return B.features.indexOf(f) >= 0; }
+  var HIDE_F = { attendance: 1, checklist: 1, leave: 1, reimb: 1, payout: 1 }; /* hidden from the app on 30 Dec 2026; data kept */
+  function has(f) { return !HIDE_F[f] && B.features.indexOf(f) >= 0; }
   function role(r) { return B.me.roles.indexOf(r) >= 0; }
   var STOREPAGES = { photos: 1, drr: 1, cash: 1, review: 1, demand: 1, supply: 1, issue: 1, clinic: 1 };
   function sname(c) { var s = ((B && B.stores) || []).filter(function (x) { return x.code === c; })[0]; return s ? s.name : c; }
@@ -1412,7 +1413,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       payout: ['payout', 'pct', 'Payout', 'Month-end incentive'],
       storeloc: ['storeloc', 'pin', 'Store locations', 'Set where each store is (500 m check-in area)'],
       ann: ['ann', 'mega', 'Announcements', 'Updates from head office'],
-      dash: ['dash', 'chart', 'Dashboard', me.ho ? 'Sales, targets and staff across stores' : (role('HR') ? 'Attendance and staff directory' : 'Your store at a glance')]
+      dash: ['dash', 'chart', 'Dashboard', me.ho ? 'Sales, targets and staff across stores' : (role('HR') ? 'Staff directory' : 'Your store at a glance')]
     };
     var has2 = function (k) { return k === 'ann' || (k === 'cover' ? canCover() : has(k)); };
     var order = ['dash', 'ann', 'attendance', 'leave', 'cover', 'clinic', 'drr', 'photos', 'approve', 'checklist', 'inc', 'incplan', 'issue', 'demand', 'receive', 'supply', 'cash', 'hqcheck', 'reimb', 'help', 'review', 'payout', 'storeloc'].filter(has2);
@@ -1422,7 +1423,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     h += '<div class="stories">' + order.map(function (k) { var d = defs[k]; return '<button class="story" data-go="' + d[0] + '"><div class="ring"><div class="in"><div class="dot ' + COL[k] + '">' + ic(d[1]) + '</div></div></div><span>' + esc(d[2] === 'Announcements' ? 'Notices' : d[2]) + '</span></button>'; }).join('') + '</div>';
     if (B.store && !me.ho && !role('HR')) {
       var rv = B.reviews || 0, mn = B.config.minReviews || 5, pc = Math.min(100, Math.round(rv * 100 / mn));
-      h += '<div class="status"><div class="stat" data-go="attend"><span>Attendance</span><b>' + (B.attendance && B.attendance.open ? 'On duty' : B.attendance && B.attendance.in ? 'Checked out' : 'Not in') + '</b><div class="small">' + (B.attendance && B.attendance.open ? 'Since ' + esc(B.attendance.in) : B.attendance && B.attendance.in ? 'Out ' + esc(B.attendance.out) : 'Tap Attendance') + '</div></div>' +
+      h += '<div class="status">' +
         '<div class="stat"><span>Google reviews</span><b>' + rv + ' / ' + mn + '</b><div class="bar"><i style="width:' + pc + '%"></i></div></div></div>';
     }
     var sections = [['Overview', ['dash', 'ann']], ['My day', ['attendance', 'leave', 'checklist']], ['Clinic', ['clinic']], ['Daily reporting', ['photos', 'drr', 'cash', 'hqcheck']], ['Team', ['approve', 'cover']], ['Work', ['inc', 'incplan', 'review']], ['Requests', ['demand', 'receive', 'issue']], ['Store supplies', ['supply']], ['Reimbursement', ['reimb']], ['Help desk', ['help']], ['Head office', ['payout', 'storeloc']]];
@@ -1778,7 +1779,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   function leaveDays(x) { if (x.type === 'Half Day') return 0.5; var a = pd(x.date), b = pd(x.to || x.date); return Math.round((b - a) / 864e5) + 1; }
 
   /* ───── week off cover: who covers a week off or leave at a store ───── */
-  function canCover() { return !!(B.me.ho || role('HR') || role('Owner') || role('Manager')); }
+  function canCover() { return false; } /* Week off cover hidden 30 Dec 2026 */
   function renderCover() {
     view('<h1>Week off cover</h1><p class="hint" style="margin:-4px 0 10px">The person covering shows on the store roster that day. If it is their own week off, their check-in goes to HR as a paid extra day.</p><div class="addrow"><button class="addbtn" id="cvNew">' + ic('plus') + 'Add cover</button></div><div id="cvF"></div><div id="cvB"><p class="hint">Loading…</p></div>');
     $('cvNew').onclick = function () { if (st.cv) openCoverForm(); };
@@ -2827,13 +2828,13 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
   function storeCardHtml(b) {
     var pace = pctOf(b.mtd, b.expected);
     return '<div class="card sc" data-store="' + esc(b.code) + '"><div class="row"><b style="font-size:16px">' + esc(b.name) + '</b><span class="tag ' + (b.filledToday ? 't-ok' : 't-warn') + '">' + (b.filledToday ? 'Report in' : 'Report pending') + '</span></div>' +
-      prog('Sales this month', b.mtd, b.top, b.expected) + '<div class="chips mini"><span>Today ' + rupee(b.todaySale) + '</span><span>' + pace + '% of pace</span><span>' + b.staff.present + '/' + b.staff.total + ' in</span>' +
+      prog('Sales this month', b.mtd, b.top, b.expected) + '<div class="chips mini"><span>Today ' + rupee(b.todaySale) + '</span><span>' + pace + '% of pace</span>' +
       (b.issues.open ? '<span class="' + (b.issues.urgent ? 'hot' : '') + '">' + b.issues.open + ' issue' + (b.issues.open > 1 ? 's' : '') + '</span>' : '') + (b.demands.open ? '<span class="' + (b.demands.urgent ? 'hot' : '') + '">' + b.demands.open + ' demand' + (b.demands.open > 1 ? 's' : '') + '</span>' : '') + '</div></div>';
   }
   function storeDetail(b) {
     var h = '<h3 style="margin:4px 0 12px">' + esc(b.name) + '</h3>' + prog('Total sales', b.mtd, b.top, b.expected) + (b.groom ? prog('Grooming', b.groomMtd, b.groom) : '') + (b.clinic ? prog('Clinic', b.clinicMtd, b.clinic) : '') +
       '<div class="g2 mt"><div class="stat"><span>Bills</span><b>' + fmt(b.bills) + '</b></div><div class="stat"><span>Banked</span><b>' + rupee(b.banking) + '</b></div><div class="stat"><span>Cash</span><b>' + rupee(b.cash) + '</b></div><div class="stat"><span>Google reviews</span><b>' + b.reviews + '</b></div></div>' +
-      '<h2>Last 7 days</h2>' + spark(b.last7) + '<h2>Today’s team</h2><div class="g3"><div class="stat"><span>In</span><b class="ok">' + b.staff.present + '</b></div><div class="stat"><span>Leave / off</span><b>' + (b.staff.leave + b.staff.off) + '</b></div><div class="stat"><span>Not marked</span><b class="' + (b.staff.unmarked ? 'bad' : '') + '">' + b.staff.unmarked + '</b></div></div>' +
+      '<h2>Last 7 days</h2>' + spark(b.last7) + 
       '<div class="g3 mt"><div class="stat"><span>Open issues</span><b>' + b.issues.open + '</b></div><div class="stat"><span>Open demands</span><b>' + b.demands.open + '</b></div><div class="stat"><span>To approve</span><b>' + b.pending + '</b></div></div>' + '<button class="btn sec" id="shX">Close</button>';
     sheetOpen(h); $('shX').onclick = sheetClose;
   }
@@ -2847,7 +2848,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
         var t = r.totals;
         h += '<div class="hero2"><span>Company sales this month</span><b>' + rupee(t.mtd) + '</b><small>Target ' + rupee(t.top) + ' · ' + pctOf(t.mtd, t.top) + '% done · pace ' + pctOf(t.mtd, t.expected) + '%</small><div class="bar tall inv"><i style="width:' + Math.min(100, pctOf(t.mtd, t.top)) + '%"></i><u style="left:' + Math.min(100, pctOf(t.expected, t.top)) + '%"></u></div></div>' +
           '<div class="g2"><div class="stat"><span>Grooming</span><b>' + rupee(t.groomMtd) + '</b><small>of ' + rupee(t.groom) + '</small></div><div class="stat"><span>Clinic</span><b>' + rupee(t.clinicMtd) + '</b><small>of ' + rupee(t.clinic) + '</small></div>' +
-          '<div class="stat"><span>Staff in today</span><b>' + t.present + ' / ' + t.staff + '</b></div><div class="stat"><span>Open issues · demands</span><b>' + t.issues + ' · ' + t.demands + '</b></div></div>' +
+          '<div class="stat"><span>Open issues · demands</span><b>' + t.issues + ' · ' + t.demands + '</b></div></div>' +
           (t.pending ? '<div class="card warnc" data-go="approve"><b>' + t.pending + ' incentive entries waiting</b><div class="small">Tap to review</div></div>' : '') +
           '<h2>Stores</h2>' + r.stores.slice().sort(function (a, b) { return pctOf(b.mtd, b.top) - pctOf(a.mtd, a.top); }).map(storeCardHtml).join('');
       } else if (r.view === 'store') {
@@ -2856,15 +2857,13 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
           (b.filledToday ? '' : '<div class="card warnc" data-go="drr"><b>Today’s report is not in yet</b><div class="small">Tap to fill it</div></div>') +
           (b.groom ? '<div class="card">' + prog('Grooming', b.groomMtd, b.groom) + (b.clinic ? prog('Clinic', b.clinicMtd, b.clinic) : '') + '</div>' : '') +
           '<div class="g2"><div class="stat"><span>Today’s sale</span><b>' + rupee(b.todaySale) + '</b></div><div class="stat"><span>Bills (month)</span><b>' + fmt(b.bills) + '</b></div><div class="stat"><span>Banked</span><b>' + rupee(b.banking) + '</b></div><div class="stat"><span>Google reviews</span><b>' + b.reviews + ' / ' + (B.config.minReviews || 5) + '</b></div>' +
-          '<div class="stat" data-go="issue"><span>Open issues</span><b class="' + (b.issues.urgent ? 'bad' : '') + '">' + b.issues.open + '</b></div><div class="stat" data-go="demand"><span>Open demands</span><b>' + b.demands.open + '</b></div><div class="stat"><span>Checklists done today</span><b class="' + (b.checks && b.checks.done < b.checks.total ? 'bad' : 'ok') + '">' + (b.checks ? b.checks.done + ' / ' + b.checks.total : '–') + '</b></div></div>' +
-          ((r.leaves || []).length ? '<h2>Leave in your team</h2><div class="list">' + r.leaves.map(function (x) { return '<div class="li" style="cursor:default"><div class="ic c8">' + ic('cal') + '</div><div class="tx"><b>' + esc(x.name) + ' · ' + esc(x.type) + '</b><span style="white-space:normal">' + esc(dlabel(x.date)) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) : '') + ' · ' + esc(x.note) + '</span></div>' + stTag(x.status) + '</div>'; }).join('') + '</div>' : '') +
+          '<div class="stat" data-go="issue"><span>Open issues</span><b class="' + (b.issues.urgent ? 'bad' : '') + '">' + b.issues.open + '</b></div><div class="stat" data-go="demand"><span>Open demands</span><b>' + b.demands.open + '</b></div></div>' +
+          (false && (r.leaves || []).length ? '<h2>Leave in your team</h2><div class="list">' + r.leaves.map(function (x) { return '<div class="li" style="cursor:default"><div class="ic c8">' + ic('cal') + '</div><div class="tx"><b>' + esc(x.name) + ' · ' + esc(x.type) + '</b><span style="white-space:normal">' + esc(dlabel(x.date)) + (x.to && x.to !== x.date ? ' to ' + esc(dlabel(x.to)) : '') + ' · ' + esc(x.note) + '</span></div>' + stTag(x.status) + '</div>'; }).join('') + '</div>' : '') +
           (b.pending ? '<div class="card warnc" data-go="approve"><b>' + b.pending + ' staff entries to approve</b><div class="small">Tap to review</div></div>' : '') +
-          '<h2>Last 7 days</h2><div class="card">' + spark(b.last7) + '</div><h2>Your team today</h2>' + teamList(r.team, true);
+          '<h2>Last 7 days</h2><div class="card">' + spark(b.last7) + '</div><h2>Your team</h2>' + teamList(r.team, true);
       } else {
         var s = r.totals;
-        h += reqCard(r.requests || []) + '<div class="g2"><div class="stat"><span>Staff</span><b>' + s.staff + '</b></div><div class="stat"><span>In today</span><b class="ok">' + s.present + '</b></div><div class="stat"><span>On leave</span><b>' + s.leave + '</b></div><div class="stat"><span>Not marked</span><b class="' + (s.unmarked ? 'bad' : '') + '">' + s.unmarked + '</b></div>' +
-          (function () { var d = 0, t = 0; r.stores.forEach(function (b) { if (b.checks) { d += b.checks.done; t += b.checks.total; } }); return '<div class="stat"><span>Checklists done today</span><b>' + d + ' / ' + t + '</b></div>'; })() + '</div>' +
-          '<h2>By store</h2><div class="card">' + r.stores.map(function (b) { var p = pctOf(b.staff.present, b.staff.total); return '<div class="pg"><div class="row"><span>' + esc(b.name) + '</span><b>' + b.staff.present + ' / ' + b.staff.total + '</b></div><div class="bar tall"><i style="width:' + p + '%"></i></div>' + (b.checks && b.checks.total ? '<div class="small" style="margin-top:2px">Checklists done ' + b.checks.done + ' / ' + b.checks.total + '</div>' : '') + '</div>'; }).join('') + '</div>' +
+        h += '<div class="g2"><div class="stat"><span>Staff</span><b>' + s.staff + '</b></div><div class="stat"><span>Stores</span><b>' + r.stores.length + '</b></div></div>' +
           '<h2>People</h2><div class="chips" id="hrF" style="margin-bottom:10px"><button class="chip on" data-f="">All</button>' + r.stores.map(function (b) { return '<button class="chip" data-f="' + esc(b.code) + '">' + esc(b.name) + '</button>'; }).join('') + '</div><div id="hrL"></div>';
       }
       $('dBody').innerHTML = h;
@@ -2894,21 +2893,18 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     var TCLS = { 'Present': 'ok', 'Half Day': 'warn', 'Leave': 'bad', 'Week Off': 'mut', 'Holiday': 'mut', '': 'warn' };
     return '<div class="list">' + list.map(function (x) {
       var ini = x.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
-      return '<div class="li" data-person="' + esc(x.id) + '"><div class="ic c' + (1 + (x.id.length + x.name.length) % 9) + '" style="font-weight:800">' + esc(ini) + '</div><div class="tx"><b>' + esc(x.name) + '</b><span>' + esc(x.roles.join(', ')) + (x.store && x.store !== 'ALL' && !mini ? ' · ' + esc(x.store) : '') + '</span></div><span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="tag t-' + TCLS[x.today || ''] + '">' + esc(x.today || 'Not marked') + '</span>' + (x.check ? '<span class="tag t-' + (x.check.done >= x.check.total ? 'ok' : x.check.done ? 'warn' : 'mut') + '">Checklist ' + x.check.done + '/' + x.check.total + '</span>' : '') + '</span></div>';
+      return '<div class="li" data-person="' + esc(x.id) + '"><div class="ic c' + (1 + (x.id.length + x.name.length) % 9) + '" style="font-weight:800">' + esc(ini) + '</div><div class="tx"><b>' + esc(x.name) + '</b><span>' + esc(x.roles.join(', ')) + (x.store && x.store !== 'ALL' && !mini ? ' · ' + esc(x.store) : '') + '</span></div></div>';
     }).join('') + '</div>';
   }
   function personSheet(id) {
     var r = st.dash, x = (r.people || r.team || []).filter(function (p) { return p.id === id; })[0]; if (!x) return;
     var m = x.month, ph = digits(x.phone);
-    var h = '<h3 style="margin:4px 0 2px">' + esc(x.name) + '</h3><p class="small" style="margin:0 0 12px">' + esc(x.id) + ' · ' + esc(x.roles.join(', ')) + (x.store ? ' · ' + esc(x.store) : '') + '</p>' +
-      '<div class="g3"><div class="stat"><span>Present</span><b>' + m.present + '</b></div><div class="stat"><span>Half day</span><b>' + m.half + '</b></div><div class="stat"><span>Leave</span><b>' + m.leave + '</b></div><div class="stat"><span>Week off</span><b>' + m.off + '</b></div><div class="stat"><span>Late</span><b>' + m.late + '</b></div><div class="stat"><span>Not marked</span><b class="' + (m.unmarked ? 'bad' : '') + '">' + m.unmarked + '</b></div></div>';
-    if (x.check) h += '<div class="card mt" style="box-shadow:none;background:var(--fill)"><div class="row"><b>Today’s checklist</b><span class="tag t-' + (x.check.done >= x.check.total ? 'ok' : x.check.done ? 'warn' : 'mut') + '">' + x.check.done + ' of ' + x.check.total + '</span></div>' + (x.check.items && x.check.items.length ? x.check.items.map(function (t) { return '<div class="small" style="white-space:normal;margin-top:4px">✔ ' + esc(t) + '</div>'; }).join('') : '<div class="small">Nothing ticked yet today.</div>') + '</div>';
-    if (x.check) h += '<div class="card mt" style="box-shadow:none;background:var(--fill)"><div class="row"><b>Today’s checklist</b><span class="tag t-' + (x.check.done >= x.check.total ? 'ok' : x.check.done ? 'warn' : 'mut') + '">' + x.check.done + ' of ' + x.check.total + '</span></div>' + (x.check.items && x.check.items.length ? x.check.items.map(function (t) { return '<div class="small" style="white-space:normal;margin-top:4px">✔ ' + esc(t) + '</div>'; }).join('') : '<div class="small">Nothing ticked yet today.</div>') + '</div>';
+    var h = '<h3 style="margin:4px 0 2px">' + esc(x.name) + '</h3><p class="small" style="margin:0 0 12px">' + esc(x.id) + ' · ' + esc(x.roles.join(', ')) + (x.store ? ' · ' + esc(x.store) : '') + '</p>';
     if (ph || x.email) h += '<div class="card mt" style="box-shadow:none;background:var(--fill)">' + (ph ? '<div class="kv"><span>Phone</span><span>' + esc(ph) + '</span></div>' : '') + (x.email ? '<div class="kv"><span>Email</span><span>' + esc(x.email) + '</span></div>' : '') + '</div>';
     else h += '<p class="hint">No phone or email added yet.</p>';
-    h += '<div class="act">' + (ph ? '<a href="tel:' + ph + '">' + ic('phone') + ' Call</a><a class="go" href="https://wa.me/91' + ph + '" target="_blank" rel="noopener">' + ic('msg') + ' WhatsApp</a>' : '') + (x.email ? '<a href="mailto:' + esc(x.email) + '">Email</a>' : '') + '<button id="pvCal">' + ic('cal') + ' Attendance</button></div><button class="btn sec" id="shX">Close</button>';
+    h += '<div class="act">' + (ph ? '<a href="tel:' + ph + '">' + ic('phone') + ' Call</a><a class="go" href="https://wa.me/91' + ph + '" target="_blank" rel="noopener">' + ic('msg') + ' WhatsApp</a>' : '') + (x.email ? '<a href="mailto:' + esc(x.email) + '">Email</a>' : '') + '</div><button class="btn sec" id="shX">Close</button>';
     sheetOpen(h); $('shX').onclick = sheetClose;
-    $('pvCal').onclick = function () { sheetClose(); st.attMonth = ymd(new Date()).slice(0, 7); $('ttl').textContent = 'Attendance'; $('bk').classList.remove('hide'); $('lg').classList.add('hide'); page = 'attend'; renderAttend(id, x.name); window.scrollTo(0, 0); };
+    if ($('pvCal')) $('pvCal').onclick = function () { sheetClose(); st.attMonth = ymd(new Date()).slice(0, 7); $('ttl').textContent = 'Attendance'; $('bk').classList.remove('hide'); $('lg').classList.add('hide'); page = 'attend'; renderAttend(id, x.name); window.scrollTo(0, 0); };
   }
 
   /* ───── account ───── */
