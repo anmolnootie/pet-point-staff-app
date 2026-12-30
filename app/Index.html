@@ -156,7 +156,7 @@ nav.bot{bottom:calc(12px + env(safe-area-inset-bottom))}
 button,.li,.chip,.tile,.cd{touch-action:manipulation}
 .upload.cam{border-style:solid;border-color:#F3C9C4;background:#FFF8F7;position:relative}.upload.cam small{font-size:11.5px;color:var(--mut);font-weight:600}
 .upload .geo{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;display:flex;align-items:center;gap:5px;font-weight:700}.upload .geo svg{width:14px;height:14px}
-.cd.rq{box-shadow:0 0 0 3px #F59E0B}.cd.swf{background:#8B93A3;color:#fff;opacity:.45}.cd s{position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#2563EB;border:2px solid #fff;box-sizing:content-box}.legend i.xdk{background:#2563EB}.cvi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid #EEF0F4}.cvi:last-child{border-bottom:0}.cvi .tx{flex:1;min-width:0}.cvi b{font-size:14px}.cvi .small{margin-top:2px}.cvx{border:0;background:var(--fill);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;color:#B42318;cursor:pointer}.legend i.rqk{background:#fff;box-shadow:0 0 0 2.5px #F59E0B}
+.cd.rq{box-shadow:0 0 0 3px #F59E0B}.hpc{background:#fff;border-radius:16px;padding:12px 12px 10px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.06)}.hpc .hph{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hpc .hph b{font-size:14px}.thr{margin-top:8px;display:flex;flex-direction:column;gap:6px}.msg{padding:7px 10px;border-radius:12px;font-size:13px;line-height:1.35;white-space:pre-wrap;word-break:break-word;max-width:92%}.msg.me{background:var(--fill);align-self:flex-end}.msg.hq{background:#EAF2FF;align-self:flex-start}.msg .mh{font-size:11px;font-weight:600;color:var(--sub);margin-bottom:2px;white-space:normal}.hpa{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.hpmore{border:0;background:none;color:#1F5FA8;font:inherit;font-size:12px;font-weight:600;padding:0;cursor:pointer;align-self:center}.hprb{margin-top:8px}.hprb textarea{min-height:60px}.newr{font-size:11px;font-weight:700;color:#B42318;margin-left:6px}.cd.swf{background:#8B93A3;color:#fff;opacity:.45}.cd s{position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#2563EB;border:2px solid #fff;box-sizing:content-box}.legend i.xdk{background:#2563EB}.cvi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid #EEF0F4}.cvi:last-child{border-bottom:0}.cvi .tx{flex:1;min-width:0}.cvi b{font-size:14px}.cvi .small{margin-top:2px}.cvx{border:0;background:var(--fill);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;color:#B42318;cursor:pointer}.legend i.rqk{background:#fff;box-shadow:0 0 0 2.5px #F59E0B}
 .cd.fu{cursor:pointer;color:#98A2B3;background:#F7F8FA}
 .kv:last-child{border-bottom:0}
 @media(max-width:380px){
@@ -384,6 +384,12 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 "Daily checklist": "रोज़ की चेकलिस्ट",
 "My daily checklist": "मेरी रोज़ की चेकलिस्ट",
 "Apply for leave": "छुट्टी के लिए आवेदन",
+"Reply sent to HR": "जवाब HR को भेजा गया",
+"Write your reply to HR": "HR को अपना जवाब लिखें",
+"Send reply": "जवाब भेजें",
+"Waiting for HR": "HR के जवाब का इंतज़ार",
+"HR is on it": "HR देख रहा है",
+"Replied": "जवाब मिला",
 "Week off cover": "वीक ऑफ कवर",
 "Who covers a week off or leave at a store": "स्टोर पर वीक ऑफ या छुट्टी में कौन कवर करेगा",
 "Add cover": "कवर जोड़ें",
@@ -1781,7 +1787,7 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       st.cv = r;
       if (r.all && r.stores.length > 1) $('cvF').innerHTML = '<div class="chips" id="cvS" style="margin-bottom:10px"><button class="chip' + (!r.store ? ' on' : '') + '" data-s="">All stores</button>' + r.stores.map(function (s) { return '<button class="chip' + (r.store === s.code ? ' on' : '') + '" data-s="' + esc(s.code) + '">' + esc(s.name) + '</button>'; }).join('') + '</div>';
       var item = function (c, past) {
-        return '<div class="cvi"><div class="tx"><b>' + esc(dlabel(c.date)) + ' · ' + esc(c.storeName) + '</b><div class="small">' + esc(c.offName) + ' (' + esc(c.reason.toLowerCase()) + ') covered by <b>' + esc(c.coverName) + '</b></div></div>' + (past && !r.all ? '' : '<button class="cvx" data-cx="' + esc(c.id) + '">Remove</button>') + '</div>';
+        return '<div class="cvi"><div class="tx"><b>' + esc(dlabel(c.date)) + ' · ' + esc(c.storeName) + '</b><div class="small">' + esc(c.offName) + ' (' + esc(c.reason.toLowerCase()) + ') covered by <b>' + esc(c.coverName) + '</b></div></div>' + (past && !r.all ? '' : '<button class="cvx" data-cvx="' + esc(c.id) + '">Remove</button>') + '</div>';
       };
       var h = '<h2>Coming up</h2>' + (r.upcoming.length ? '<div class="card" style="padding:0">' + r.upcoming.map(function (c) { return item(c, false); }).join('') + '</div>' : '<div class="card hint">No covers planned. Tap Add cover when someone takes a week off.</div>');
       if (r.counts.length) h += '<h2>Covers this month</h2><div class="card" style="padding:0">' + r.counts.map(function (c) { return '<div class="cvi"><div class="tx"><b>' + esc(c.name) + '</b></div><span class="tag t-ok">' + c.n + (c.n === 1 ? ' day' : ' days') + '</span></div>'; }).join('') + '</div>';
@@ -1789,8 +1795,8 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       $('cvB').innerHTML = h;
       if ($('cvS')) $('cvS').onclick = function (e) { var b = e.target.closest('[data-s]'); if (!b) return; st.cvStore = b.getAttribute('data-s'); renderCover(); };
       $('cvB').onclick = function (e) {
-        var b = e.target.closest('[data-cx]'); if (!b) return;
-        var id = b.getAttribute('data-cx');
+        var b = e.target.closest('[data-cvx]'); if (!b) return;
+        var id = b.getAttribute('data-cvx');
         sheetOpen('<h3 style="margin:4px 0 8px">Remove this cover?</h3><p class="small" style="margin:0 0 12px">The store roster goes back to the usual plan for that day.</p><div class="g2"><button class="btn sec" id="cvNo" style="margin:0">Keep</button><button class="btn" id="cvYes" style="margin:0">Remove</button></div>');
         $('cvNo').onclick = sheetClose;
         $('cvYes').onclick = function () { call('coverCancel', { id: id }, function () { sheetClose(); toast('Cover removed'); renderCover(); }); };
@@ -2191,11 +2197,28 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
 
   /* ───── help desk: employees send a complaint, request, issue or suggestion; HR replies ───── */
   var HELP_TYPES = [['Complaint', 'Complaint', 'Something is wrong and needs to be fixed'], ['Request', 'Request', 'You need something from HR or head office'], ['Issue', 'My issue', 'A problem of your own, like pay or the app'], ['Suggestion', 'Suggestion', 'An idea to make work better']];
+  var HELP_LBL = { 'Open': ['Waiting for HR', 'warn'], 'In Progress': ['HR is on it', 'warn'], 'Resolved': ['Replied', 'ok'], 'Closed': ['Closed', 'mut'], 'Cancelled': ['Deleted', 'bad'] };
+  function helpTag(s) { var l = HELP_LBL[s] || [s, 'mut']; return '<span class="tag t-' + l[1] + '">' + esc(l[0]) + '</span>'; }
+  function helpMsgs(x, mine, all) {
+    var th = x.thread || [{ who: 'staff', name: x.name || '', at: dt(x.submitted), text: x.details }].concat(x.reply ? [{ who: 'hq', name: x.by || 'HR', at: '', text: x.reply }] : []);
+    var hide = !all && th.length > 3 ? th.length - 3 : 0;
+    return '<div class="thr">' + (hide ? '<button class="hpmore" data-hpall="' + esc(x.id) + '">Show ' + hide + ' earlier ' + (hide === 1 ? 'message' : 'messages') + '</button>' : '') + th.slice(hide).map(function (m) {
+      var who = m.who === 'hq' ? 'HR' + (m.name ? ' (' + m.name + ')' : '') : (mine ? 'You' : (m.name || 'Employee'));
+      return '<div class="msg ' + (m.who === 'hq' ? 'hq' : 'me') + '"><div class="mh">' + esc(who) + (m.at ? ' · ' + esc(m.at) : '') + '</div>' + esc(m.text) + '</div>';
+    }).join('') + '</div>';
+  }
+  function helpMineCard(x) {
+    var canReply = x.status !== 'Cancelled';
+    return '<div class="hpc" data-hpc="' + esc(x.id) + '"><div class="hph"><div><b>' + esc(x.subject) + '</b><div class="small">' + esc(x.id) + ' · ' + esc(x.type) + ' · ' + esc(x.cat) + (x.conf ? ' · 🔒' : '') + (x.priority === 'Urgent' ? ' · <b style="color:var(--bad)">Urgent</b>' : '') + '</div></div>' + helpTag(x.status) + '</div>' +
+      helpMsgs(x, true, st.hpAll && st.hpAll[x.id]) +
+      '<div class="hpa">' + (canReply ? '<button class="chip" data-hrp="' + esc(x.id) + '">' + ic('msg') + ' Reply</button>' : '') + (x.canDel ? '<button class="chip" data-cx="ticket|' + esc(x.id) + '">' + ic('trash') + ' Delete</button>' : '') + '</div>' +
+      '<div class="hprb hide" id="hpr_' + esc(x.id) + '"><textarea maxlength="600" placeholder="Write your reply to HR"></textarea><button class="btn sm" data-hsend="' + esc(x.id) + '" style="margin-top:6px">Send reply</button></div></div>';
+  }
   function helpCard(x, mine) {
     return '<div class="li" data-hp="' + esc(x.id) + '" style="' + (mine ? 'cursor:default' : '') + '"><div class="ic c6">' + ic('msg') + '</div><div class="tx"><b>' + esc(x.subject) + '</b><span style="white-space:normal">' +
       (mine ? '' : esc(x.name) + ' · ' + esc(x.store || 'HO') + ' · ') + esc(x.type) + ' · ' + esc(x.cat) + ' · ' + esc(dt(x.submitted)) + (x.conf ? ' · 🔒' : '') + (x.priority === 'Urgent' ? ' · <b style="color:var(--bad)">Urgent</b>' : '') + '</span>' +
       (mine ? '<span style="white-space:normal;margin-top:4px">' + esc(x.details) + '</span>' + (x.reply ? '<span class="hqr" style="white-space:normal;margin-top:4px">HR' + (x.by ? ' (' + esc(x.by) + ')' : '') + ': ' + esc(x.reply) + '</span>' : '<span class="hint" style="margin-top:4px">Waiting for HR to reply</span>') + delChip('ticket', x) : '') +
-      '</div>' + stTag(x.status) + '</div>';
+      '</div>' + (mine ? stTag(x.status) : (x.lastFrom === 'staff' && x.replies ? '<span class="tag t-warn">New reply</span>' : helpTag(x.status))) + '</div>';
   }
   function renderHelp() {
     if (B.me.ho || role('HR')) { renderHelpHO(); return; }
@@ -2223,7 +2246,13 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
     }
     call('helpMine', {}, function (r) {
       if (!$('hpMine')) return;
-      $('hpMine').innerHTML = !r.tickets.length ? '<div class="card hint">You have not sent anything yet.</div>' : '<div class="list">' + r.tickets.map(function (x) { return helpCard(x, true); }).join('') + '</div>';
+      $('hpMine').innerHTML = !r.tickets.length ? '<div class="card hint">You have not sent anything yet.</div>' : r.tickets.map(helpMineCard).join('');
+      st.hpMineList = r.tickets;
+      $('hpMine').onclick = function (e) {
+        var a = e.target.closest('[data-hpall]'); if (a) { st.hpAll = st.hpAll || {}; st.hpAll[a.getAttribute('data-hpall')] = 1; var x0 = st.hpMineList.filter(function (t) { return t.id === a.getAttribute('data-hpall'); })[0]; if (x0) { var c0 = a.closest('.hpc'); c0.outerHTML = helpMineCard(x0); } return; }
+        var b = e.target.closest('[data-hrp]'); if (b) { var bx = $('hpr_' + b.getAttribute('data-hrp')); bx.classList.toggle('hide'); if (!bx.classList.contains('hide')) bx.querySelector('textarea').focus(); return; }
+        var s2 = e.target.closest('[data-hsend]'); if (s2) { var id = s2.getAttribute('data-hsend'), ta = $('hpr_' + id).querySelector('textarea'); if (ta.value.trim().length < 2) { toast('Write your reply.'); ta.focus(); return; } call('helpAdd', { id: id, message: ta.value }, function () { toast('Reply sent to HR'); renderHelp(); }); }
+      };
     }, true);
   }
   function renderHelpHO() {
@@ -2238,12 +2267,12 @@ nav.bot button.fab .fb{background:linear-gradient(135deg,#D7261E,#EE4B26)}
       $('hpList').onclick = function (e) {
         var b = e.target.closest('[data-hp]'); if (!b) return; var x = list.filter(function (t) { return t.id === b.getAttribute('data-hp'); })[0]; if (!x) return;
         sheetOpen('<h2 style="margin-top:0">' + esc(x.subject) + '</h2><div class="kv"><span>From</span><span>' + esc(x.name) + ' (' + esc(x.emp) + ')</span></div><div class="kv"><span>Store</span><span>' + esc(x.store || 'HO') + '</span></div><div class="kv"><span>Type</span><span>' + esc(x.type) + ' · ' + esc(x.cat) + '</span></div>' +
-          '<div class="kv"><span>Sent</span><span>' + esc(dt(x.submitted)) + (x.conf ? ' · 🔒 confidential' : '') + (x.priority === 'Urgent' ? ' · Urgent' : '') + '</span></div><p style="white-space:normal">' + esc(x.details) + '</p>' +
+          '<div class="kv"><span>Sent</span><span>' + esc(dt(x.submitted)) + (x.conf ? ' · 🔒 confidential' : '') + (x.priority === 'Urgent' ? ' · Urgent' : '') + '</span></div>' + helpMsgs(x, false, true) +
           (x.photo ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(x.photo) + '">' + ic('img') + ' Open photo</a>' : '') +
-          '<label>Your reply (the employee will see this)</label><textarea id="hpR" maxlength="600">' + esc(x.reply) + '</textarea><label>Looked after by (optional)</label><input id="hpA" maxlength="60" value="' + esc(x.assigned) + '">' +
-          '<button class="btn" id="hpOk">Resolved</button><button class="btn ghost" id="hpIp">In progress</button><button class="btn ghost" id="hpCl">Close</button>');
-        var go2 = function (status) { call('helpReply', { id: x.id, status: status, reply: $('hpR').value, assign: $('hpA').value }, function () { sheetClose(); toast('Marked ' + status.toLowerCase()); renderHelpHO(); }); };
-        $('hpOk').onclick = function () { go2('Resolved'); }; $('hpIp').onclick = function () { go2('In Progress'); }; $('hpCl').onclick = function () { go2('Closed'); };
+          '<label>New reply (the employee will see this)</label><textarea id="hpR" maxlength="600" placeholder="Write a reply, or leave empty to only change the status"></textarea><label>Looked after by (optional)</label><input id="hpA" maxlength="60" value="' + esc(x.assigned) + '">' +
+          '<button class="btn" id="hpOk">Send reply</button><button class="btn ghost" id="hpIp">In progress</button><button class="btn ghost" id="hpCl">Close</button>');
+        var go2 = function (status) { call('helpReply', { id: x.id, status: status, reply: $('hpR').value, assign: $('hpA').value }, function () { sheetClose(); toast(status === 'Resolved' ? 'Reply sent' : 'Marked ' + status.toLowerCase()); renderHelpHO(); }); };
+        $('hpOk').onclick = function () { if ($('hpR').value.trim().length < 3) { toast('Write the reply first.'); $('hpR').focus(); return; } go2('Resolved'); }; $('hpIp').onclick = function () { go2('In Progress'); }; $('hpCl').onclick = function () { go2('Closed'); };
       };
     });
   }
